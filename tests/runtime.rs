@@ -16,6 +16,15 @@ fn check_and_run_support_functions_and_nested_expressions() {
 }
 
 #[test]
+fn addition_concatenates_two_text_values() {
+    let mut output = Vec::new();
+
+    run("escreva(\"Olá, \" + \"Égua!\");", &mut output).unwrap();
+
+    assert_eq!(String::from_utf8(output).unwrap(), "Olá, Égua!\n");
+}
+
+#[test]
 fn lists_can_be_mutated_and_read_by_index() {
     let mut output = Vec::new();
 
