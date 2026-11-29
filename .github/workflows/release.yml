@@ -88,7 +88,7 @@ jobs:
           tag="${GITHUB_REF_NAME}"
           cd release-assets
           sha256sum *.tar.gz *.zip > SHA256SUMS
-          notes="Patch release $tag. Native Égua CLI builds for Linux x86_64 GNU, Windows x86_64 MSVC, Intel macOS x86_64, and Apple silicon arm64 macOS. Each archive contains the executable and LICENSE. The CLI uses system curl for HTTP functions; those requests require curl on PATH and time out after 30 seconds. See README.md for installation and Égua CLI service requirements; verify downloads with SHA256SUMS. GitHub source snapshots are separate from these binary packages."
+          notes="Release $tag. Native Égua CLI builds for Linux x86_64 GNU, Windows x86_64 MSVC, Intel macOS x86_64, and Apple silicon arm64 macOS. Each archive contains the executable and LICENSE. The CLI uses system curl for HTTP functions; those requests require curl on PATH and time out after 30 seconds. See README.md for installation and Égua CLI service requirements; verify downloads with SHA256SUMS. GitHub source snapshots are separate from these binary packages."
           if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release upload "$tag" *.tar.gz *.zip SHA256SUMS \
               --repo "$GITHUB_REPOSITORY" \
