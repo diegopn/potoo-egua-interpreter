@@ -38,9 +38,118 @@ var total = 2 + 3;
 escreva(total);
 ```
 
+## Development
+
+Use Rust 1.93 or later for local development. Run these commands from the repository root:
+
+```sh
+cargo fmt --all -- --check
+cargo check --locked
+cargo test --locked --all-targets
+```
+
+## License
+
+This project is licensed under [GPL-3.0-or-later](LICENSE).
+
+## Support
+
+If this project is useful to you, you can [sponsor its maintainer](https://github.com/sponsors/diegopn).
+
+## Project policies
+
+- [Code of conduct](CODE_OF_CONDUCT.md)
+- [Contributing](CONTRIBUTING.md)
+- [Security policy](SECURITY.md)
+- [GPL-3.0-or-later license](LICENSE)
+
 ## Standalone command-line runner
 
-### Install from source
+### Run a source file or open the console
+
+Pass one UTF-8 source file to execute it, or run without arguments to open the interactive console:
+
+```sh
+potoo-egua programa.egua
+potoo-egua
+```
+
+The console evaluates one submitted line at a time and keeps global variables in a shared session. Program output goes to standard output. Diagnostics go to standard error with a phase, line, and column and, for file execution, the source path. Passing more than one argument prints usage and returns status 64.
+
+The CLI resolves entry-program and interactive console imports from the working directory.
+While executing an imported module, it uses that module's directory. The CLI uses `curl`
+on the system path for HTTP and the system's local time zone for dates. Install `curl` to use
+the `requisição` HTTP functions in the CLI; requests are limited to HTTP and HTTPS and have
+a 30-second timeout.
+
+## Install a prebuilt runner
+
+The v0.2.0 release provides native CLI packages for Linux x86_64 (GNU), Windows x86_64 (MSVC), Intel macOS x86_64, and Apple silicon macOS arm64. Download your platform's archive and `SHA256SUMS` from the [latest release](https://github.com/diegopn/potoo-egua-interpreter/releases/latest), then run the commands below from the folder containing both files. Each archive contains `potoo-egua` (or `potoo-egua.exe` on Windows) and the repository license. Replace `programa.egua` with your source file; the release package does not include a sample file.
+
+The CLI can also open an interactive console when run without a source file. Its HTTP functions require the system's `curl` command on `PATH`; requests support HTTP and HTTPS and time out after 30 seconds.
+
+### Linux x86_64 (GNU)
+
+```sh
+set -euo pipefail
+asset="potoo-egua-interpreter-v0.2.0-x86_64-unknown-linux-gnu.tar.gz"
+grep -F "  $asset" SHA256SUMS | sha256sum --check -
+tar -xzf "$asset"
+mkdir -p "$HOME/.local/bin"
+install -m 755 "${asset%.tar.gz}/potoo-egua" "$HOME/.local/bin/potoo-egua"
+export PATH="$HOME/.local/bin:$PATH"
+potoo-egua programa.egua
+```
+
+To keep the command available in new Linux sessions, add the `export PATH="$HOME/.local/bin:$PATH"` line to your shell profile.
+
+### Windows x86_64 (MSVC, PowerShell)
+
+```powershell
+$archive = "potoo-egua-interpreter-v0.2.0-x86_64-pc-windows-msvc.zip"
+$line = Get-Content .\SHA256SUMS | Where-Object { $_.EndsWith("  $archive") } | Select-Object -First 1
+if (-not $line) { throw "No SHA256SUMS entry found for $archive" }
+$expected = ($line -split '\s+')[0]
+$actual = (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash.ToLowerInvariant()
+if ($actual -ne $expected) { throw "SHA-256 mismatch for $archive" }
+$installDir = Join-Path $env:USERPROFILE ".local\bin"
+New-Item -ItemType Directory -Force $installDir | Out-Null
+Expand-Archive -LiteralPath $archive -DestinationPath $installDir
+$exe = Join-Path $installDir "potoo-egua-interpreter-v0.2.0-x86_64-pc-windows-msvc\potoo-egua.exe"
+& $exe .\programa.egua
+```
+
+To run `potoo-egua.exe` from any folder, add `$env:USERPROFILE\.local\bin\potoo-egua-interpreter-v0.2.0-x86_64-pc-windows-msvc` to your user `Path` environment variable in Windows Settings.
+
+### Intel macOS x86_64
+
+```sh
+set -euo pipefail
+asset="potoo-egua-interpreter-v0.2.0-x86_64-apple-darwin.tar.gz"
+grep -F "  $asset" SHA256SUMS | shasum -a 256 -c -
+tar -xzf "$asset"
+mkdir -p "$HOME/.local/bin"
+install -m 755 "${asset%.tar.gz}/potoo-egua" "$HOME/.local/bin/potoo-egua"
+export PATH="$HOME/.local/bin:$PATH"
+potoo-egua programa.egua
+```
+
+### Apple silicon macOS arm64
+
+```sh
+set -euo pipefail
+asset="potoo-egua-interpreter-v0.2.0-aarch64-apple-darwin.tar.gz"
+grep -F "  $asset" SHA256SUMS | shasum -a 256 -c -
+tar -xzf "$asset"
+mkdir -p "$HOME/.local/bin"
+install -m 755 "${asset%.tar.gz}/potoo-egua" "$HOME/.local/bin/potoo-egua"
+export PATH="$HOME/.local/bin:$PATH"
+potoo-egua programa.egua
+```
+
+On macOS, add the `export PATH="$HOME/.local/bin:$PATH"` line to `~/.zprofile` to keep the command available in future sessions.
+
+## Install from source
 
 Install [Rust and Cargo](https://www.rust-lang.org/tools/install) first. This project requires Rust 1.93 or newer.
 
@@ -59,90 +168,6 @@ cargo build --release --locked --bin potoo-egua
 ```
 
 The executable is written to `target/release/` (`potoo-egua.exe` on Windows).
-
-### Install prebuilt CLI packages
-
-The v0.1.1 release provides native CLI packages for Linux x86_64 (GNU), Windows x86_64 (MSVC), Intel macOS x86_64, and Apple silicon macOS arm64. Download your platform's archive and `SHA256SUMS` from the [latest release](https://github.com/diegopn/potoo-egua-interpreter/releases/latest), then run the commands below from the folder containing both files. Each archive contains `potoo-egua` (or `potoo-egua.exe` on Windows) and the repository license. Replace `programa.egua` with your source file; the release package does not include a sample file.
-
-The CLI can also open an interactive console when run without a source file. Its HTTP functions require the system's `curl` command on `PATH`; requests support HTTP and HTTPS and time out after 30 seconds.
-
-#### Linux x86_64 (GNU)
-
-```sh
-set -euo pipefail
-asset="potoo-egua-interpreter-v0.1.1-x86_64-unknown-linux-gnu.tar.gz"
-grep -F "  $asset" SHA256SUMS | sha256sum --check -
-tar -xzf "$asset"
-mkdir -p "$HOME/.local/bin"
-install -m 755 "${asset%.tar.gz}/potoo-egua" "$HOME/.local/bin/potoo-egua"
-export PATH="$HOME/.local/bin:$PATH"
-potoo-egua programa.egua
-```
-
-To keep the command available in new Linux sessions, add the `export PATH="$HOME/.local/bin:$PATH"` line to your shell profile.
-
-#### Windows x86_64 (MSVC, PowerShell)
-
-```powershell
-$archive = "potoo-egua-interpreter-v0.1.1-x86_64-pc-windows-msvc.zip"
-$line = Get-Content .\SHA256SUMS | Where-Object { $_.EndsWith("  $archive") } | Select-Object -First 1
-if (-not $line) { throw "No SHA256SUMS entry found for $archive" }
-$expected = ($line -split '\s+')[0]
-$actual = (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash.ToLowerInvariant()
-if ($actual -ne $expected) { throw "SHA-256 mismatch for $archive" }
-$installDir = Join-Path $env:USERPROFILE ".local\bin"
-New-Item -ItemType Directory -Force $installDir | Out-Null
-Expand-Archive -LiteralPath $archive -DestinationPath $installDir
-$exe = Join-Path $installDir "potoo-egua-interpreter-v0.1.1-x86_64-pc-windows-msvc\potoo-egua.exe"
-& $exe .\programa.egua
-```
-
-To run `potoo-egua.exe` from any folder, add `$env:USERPROFILE\.local\bin\potoo-egua-interpreter-v0.1.1-x86_64-pc-windows-msvc` to your user `Path` environment variable in Windows Settings.
-
-#### Intel macOS x86_64
-
-```sh
-set -euo pipefail
-asset="potoo-egua-interpreter-v0.1.1-x86_64-apple-darwin.tar.gz"
-grep -F "  $asset" SHA256SUMS | shasum -a 256 -c -
-tar -xzf "$asset"
-mkdir -p "$HOME/.local/bin"
-install -m 755 "${asset%.tar.gz}/potoo-egua" "$HOME/.local/bin/potoo-egua"
-export PATH="$HOME/.local/bin:$PATH"
-potoo-egua programa.egua
-```
-
-#### Apple silicon macOS arm64
-
-```sh
-set -euo pipefail
-asset="potoo-egua-interpreter-v0.1.1-aarch64-apple-darwin.tar.gz"
-grep -F "  $asset" SHA256SUMS | shasum -a 256 -c -
-tar -xzf "$asset"
-mkdir -p "$HOME/.local/bin"
-install -m 755 "${asset%.tar.gz}/potoo-egua" "$HOME/.local/bin/potoo-egua"
-export PATH="$HOME/.local/bin:$PATH"
-potoo-egua programa.egua
-```
-
-On macOS, add the `export PATH="$HOME/.local/bin:$PATH"` line to `~/.zprofile` to keep the command available in future sessions.
-
-### Run a source file or open the console
-
-Pass one UTF-8 source file to execute it, or run without arguments to open the interactive console:
-
-```sh
-potoo-egua programa.egua
-potoo-egua
-```
-
-The console evaluates one submitted line at a time and keeps global variables in a shared session. Program output goes to standard output. Diagnostics go to standard error with a phase, line, and column and, for file execution, the source path. Passing more than one argument prints usage and returns status 64.
-
-The CLI resolves entry-program and interactive console imports from the working directory.
-While executing an imported module, it uses that module's directory. The CLI uses `curl`
-on the system path for HTTP and the system's local time zone for dates. Install `curl` to use
-the `requisição` HTTP functions in the CLI; requests are limited to HTTP and HTTPS and have
-a 30-second timeout.
 
 ## Use as a Rust library
 
@@ -179,22 +204,3 @@ leaves file and HTTP access to the host: implement `Host::load_module` for file 
 `Host::request` for HTTP. It caps function-call nesting at 128, file-import nesting at 64,
 and HTTP JSON nesting at 128 levels to bound runaway programs and serialization work.
 `Session` is the entry point for an interactive console that retains global variables.
-
-## Development
-
-```sh
-cargo fmt --all -- --check
-cargo check --locked
-cargo test --locked
-```
-
-## Support
-
-If this project is useful to you, you can [sponsor its maintainer](https://github.com/sponsors/diegopn).
-
-## Project policies
-
-- [Code of conduct](CODE_OF_CONDUCT.md)
-- [Contributing](CONTRIBUTING.md)
-- [Security policy](SECURITY.md)
-- [GPL-3.0-or-later license](LICENSE)
