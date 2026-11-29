@@ -574,6 +574,12 @@ impl Runtime<'_> {
 
     fn binary(&self, left: Value, operator: &Token, right: Value) -> Result<Value> {
         use Kind::*;
+        if operator.kind == Plus {
+            if let (Value::Text(a), Value::Text(b)) = (&left, &right) {
+                return Ok(Value::Text(a.iter().chain(b.iter()).copied().collect()));
+            }
+        }
+
         match operator.kind {
             Equal => return Ok(Value::Bool(left.strict_eq(&right))),
             NotEqual => return Ok(Value::Bool(!left.strict_eq(&right))),
@@ -608,9 +614,6 @@ impl Runtime<'_> {
                     }
                 };
                 return Ok(Value::Bool(present));
-            }
-            Plus if let (Value::Text(a), Value::Text(b)) = (&left, &right) => {
-                return Ok(Value::Text(a.iter().chain(b.iter()).copied().collect()));
             }
             _ => {}
         }
