@@ -19,7 +19,16 @@
   <img alt="CLI" src="https://img.shields.io/badge/CLI-6A4C93?style=for-the-badge">
 </p>
 
-Originally developed as part of the Potoo IDE project, this interpreter is an independent Rust software package intended to be distributed separately from the IDE. It can be embedded as a library in other Rust projects or run as a standalone command-line tool on Linux, macOS, and Windows.
+Run Portuguese Égua programs from a CLI or connect the language runtime to a Rust host.
+
+**Key features**
+
+- Follow the pinned Égua 1.3.16 syntax, expression rules, and runtime values.
+- Use arrays, dictionaries, first-class functions, closures, and recursion.
+- Write classes, methods, modules, conditionals, loops, and returns.
+- Load modules through a resolver or the standalone CLI.
+- Connect output, HTTP, date, delay, randomness, and module loading through Host.
+
 
 Égua is an interpreted programming language with Portuguese syntax, designed for teaching programming. It has first-class functions, classes, modules, and standard libraries. This interpreter targets [Égua v1.3.16](https://github.com/eguadev/egua/tree/v1.3.16).
 
