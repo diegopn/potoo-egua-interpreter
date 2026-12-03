@@ -19,7 +19,16 @@
   <img alt="CLI" src="https://img.shields.io/badge/CLI-6A4C93?style=for-the-badge">
 </p>
 
-Originally developed as part of the Potoo IDE project, this interpreter is an independent Rust software package intended to be distributed separately from the IDE. It can be embedded as a library in other Rust projects or run as a standalone command-line tool on Linux, macOS, and Windows.
+Run Portuguese Égua programs from a CLI or connect the language runtime to a Rust host.
+
+**Key features**
+
+- Follow the pinned Égua 1.3.16 syntax, expression rules, and runtime values.
+- Use arrays, dictionaries, first-class functions, closures, and recursion.
+- Write classes, methods, modules, conditionals, loops, and returns.
+- Load modules through a resolver or the standalone CLI.
+- Connect output, HTTP, date, delay, randomness, and module loading through Host.
+
 
 Égua is an interpreted programming language with Portuguese syntax, designed for teaching programming. It has first-class functions, classes, modules, and standard libraries. This interpreter targets [Égua v1.3.16](https://github.com/eguadev/egua/tree/v1.3.16).
 
@@ -47,21 +56,6 @@ cargo fmt --all -- --check
 cargo check --locked
 cargo test --locked --all-targets
 ```
-
-## License
-
-This project is licensed under [GPL-3.0-or-later](LICENSE).
-
-## Support
-
-If this project is useful to you, you can [sponsor its maintainer](https://github.com/sponsors/diegopn).
-
-## Project policies
-
-- [Code of conduct](CODE_OF_CONDUCT.md)
-- [Contributing](CONTRIBUTING.md)
-- [Security policy](SECURITY.md)
-- [GPL-3.0-or-later license](LICENSE)
 
 ## Standalone command-line runner
 
@@ -204,3 +198,29 @@ leaves file and HTTP access to the host: implement `Host::load_module` for file 
 `Host::request` for HTTP. It caps function-call nesting at 128, file-import nesting at 64,
 and HTTP JSON nesting at 128 levels to bound runaway programs and serialization work.
 `Session` is the entry point for an interactive console that retains global variables.
+
+## License
+
+This project is licensed under [GPL-3.0-or-later](LICENSE).
+
+## Support
+
+If this interpreter is useful in your work, you can support its continued development:
+
+<p align="left">
+  <a href="https://github.com/sponsors/diegopn"><img alt="Become a sponsor" src="https://img.shields.io/badge/Become_a_sponsor-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white"></a>
+</p>
+
+## Project policies
+
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- [Contributing](CONTRIBUTING.md)
+- [Security Policy](SECURITY.md)
+
+## DOI and citation
+
+No Figshare DOI is assigned for this project. Use the repository's [main branch](https://github.com/diegopn/potoo-egua-interpreter/tree/main) as the source.
+
+Suggested reference (ABNT NBR 6023:2018):
+
+> NASCIMENTO, Diego Pereira do. *Égua Interpreter*. 2026. Programa de computador. Disponível em: https://github.com/diegopn/potoo-egua-interpreter/tree/main. Acesso em: 3 dez. 2026.
