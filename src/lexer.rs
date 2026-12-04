@@ -106,6 +106,16 @@ pub(super) fn scan(source: &str) -> Result<Vec<Token>, Diagnostic> {
 }
 
 impl Scanner<'_> {
+    fn skip_horizontal_whitespace(&mut self) {
+        let skipped = self
+            .remaining
+            .bytes()
+            .take_while(|byte| matches!(byte, b' ' | b'\t'))
+            .count();
+        self.remaining = &self.remaining[skipped..];
+        self.location.column += skipped;
+    }
+
     fn take(&mut self) -> Option<char> {
         let ch = self.remaining.chars().next()?;
         self.remaining = &self.remaining[ch.len_utf8()..];
@@ -133,6 +143,10 @@ impl Scanner<'_> {
     }
 
     fn token(&mut self) -> Result<Option<Kind>, Diagnostic> {
+        if matches!(self.remaining.as_bytes().first(), Some(b' ' | b'\t')) {
+            self.skip_horizontal_whitespace();
+            return Ok(None);
+        }
         let start = self.remaining;
         let location = self.location;
         let Some(ch) = self.take() else {
