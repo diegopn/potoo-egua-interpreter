@@ -24,21 +24,21 @@ const CONSTRUCTOR_PROPERTY: [u16; 11] = [
     b'r' as u16,
 ];
 
-pub(super) type Environment = Rc<RefCell<Scope>>;
+pub(crate) type Environment = Rc<RefCell<Scope>>;
 
-pub(super) struct Scope {
+pub(crate) struct Scope {
     parent: Option<Environment>,
     values: HashMap<String, Value>,
 }
 
-pub(super) enum Signal {
+pub(crate) enum Signal {
     Error(Diagnostic),
     Return(Value, Location),
     Break(Location),
     Continue(Location),
 }
 
-pub(super) type Result<T> = std::result::Result<T, Signal>;
+pub(crate) type Result<T> = std::result::Result<T, Signal>;
 
 struct Registry<T>(Vec<Weak<RefCell<T>>>);
 
@@ -60,7 +60,7 @@ impl<T> Registry<T> {
 }
 
 #[derive(Default)]
-pub(super) struct State {
+pub(crate) struct State {
     globals: Option<Environment>,
     environments: Registry<Scope>,
     objects: Registry<Object>,
@@ -79,7 +79,7 @@ impl Drop for State {
     }
 }
 
-pub(super) struct Runtime<'a> {
+pub(crate) struct Runtime<'a> {
     state: &'a mut State,
     pub host: &'a mut dyn Host,
     globals: Environment,
@@ -1079,11 +1079,11 @@ fn wrap_index(index: f64, len: usize) -> f64 {
     }
 }
 
-pub(super) fn contains_text(haystack: &[u16], needle: &[u16]) -> bool {
+pub(crate) fn contains_text(haystack: &[u16], needle: &[u16]) -> bool {
     needle.is_empty() || haystack.windows(needle.len()).any(|piece| piece == needle)
 }
 
-pub(super) fn pow(base: f64, exponent: f64) -> f64 {
+pub(crate) fn pow(base: f64, exponent: f64) -> f64 {
     if exponent.is_nan() || (base.abs() == 1.0 && exponent.is_infinite()) {
         f64::NAN
     } else {

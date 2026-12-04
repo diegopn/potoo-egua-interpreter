@@ -1,7 +1,7 @@
 use crate::{Diagnostic, Location, Phase};
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
-pub(super) enum Kind {
+pub(crate) enum Kind {
     LeftParen,
     RightParen,
     LeftBrace,
@@ -68,7 +68,7 @@ pub(super) enum Kind {
 }
 
 #[derive(Clone, Debug)]
-pub(super) struct Token {
+pub(crate) struct Token {
     pub kind: Kind,
     pub text: String,
     pub location: Location,
@@ -79,7 +79,7 @@ struct Scanner<'src> {
     location: Location,
 }
 
-pub(super) fn scan(source: &str) -> Result<Vec<Token>, Diagnostic> {
+pub(crate) fn scan(source: &str) -> Result<Vec<Token>, Diagnostic> {
     let mut scanner = Scanner {
         remaining: source,
         location: Location { line: 1, column: 1 },

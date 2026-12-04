@@ -4,12 +4,12 @@ use crate::lexer::{Kind, Token};
 use crate::value::Value;
 use crate::{Diagnostic, Location, Phase};
 
-pub(super) struct Stmt {
+pub(crate) struct Stmt {
     pub location: Location,
     pub kind: Statement,
 }
 
-pub(super) enum Statement {
+pub(crate) enum Statement {
     Var(Token, Option<Expr>),
     Print(Expr),
     Evaluate(Expr),
@@ -43,18 +43,18 @@ pub(super) enum Statement {
     Continue,
 }
 
-pub(super) struct Function {
+pub(crate) struct Function {
     pub parameters: Vec<Parameter>,
     pub body: Vec<Stmt>,
 }
 
-pub(super) struct Parameter {
+pub(crate) struct Parameter {
     pub name: Token,
     pub default: Option<Expr>,
     pub wildcard: bool,
 }
 
-pub(super) enum Expr {
+pub(crate) enum Expr {
     Literal(Value),
     Name(Token, Option<usize>),
     Super(Token, Token, Option<usize>),
@@ -79,7 +79,7 @@ struct Parser<'tokens> {
     loop_depth: usize,
 }
 
-pub(super) fn parse(tokens: &[Token]) -> Result<Vec<Stmt>, Diagnostic> {
+pub(crate) fn parse(tokens: &[Token]) -> Result<Vec<Stmt>, Diagnostic> {
     let mut parser = Parser {
         tokens,
         index: 0,

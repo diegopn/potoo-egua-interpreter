@@ -10,7 +10,7 @@ use crate::parser::Function;
 use crate::runtime::Environment;
 
 #[derive(Clone, Default)]
-pub(super) struct Fields {
+pub(crate) struct Fields {
     order: Vec<Rc<[u16]>>,
     values: HashMap<Rc<[u16]>, Value>,
 }
@@ -57,10 +57,10 @@ impl FromIterator<(Rc<[u16]>, Value)> for Fields {
         fields
     }
 }
-pub(super) type ObjectRef = Rc<RefCell<Object>>;
+pub(crate) type ObjectRef = Rc<RefCell<Object>>;
 
 #[derive(Clone)]
-pub(super) enum Value {
+pub(crate) enum Value {
     Null,
     Undefined,
     Bool(bool),
@@ -71,13 +71,13 @@ pub(super) enum Value {
     Date(Rc<DateTime<Utc>>),
 }
 
-pub(super) struct Native {
+pub(crate) struct Native {
     pub library: &'static str,
     pub name: &'static str,
     pub arity: usize,
 }
 
-pub(super) enum Object {
+pub(crate) enum Object {
     List(Vec<Value>, Fields),
     Dictionary(Fields),
     Module(Fields),
@@ -87,7 +87,7 @@ pub(super) enum Object {
 }
 
 #[derive(Clone)]
-pub(super) struct Routine {
+pub(crate) struct Routine {
     pub name: Option<String>,
     pub declaration: Rc<Function>,
     pub closure: Environment,
@@ -96,7 +96,7 @@ pub(super) struct Routine {
     pub initializer: bool,
 }
 
-pub(super) struct Class {
+pub(crate) struct Class {
     pub name: String,
     pub parent: Option<ObjectRef>,
     pub methods: HashMap<String, Routine>,
@@ -359,7 +359,7 @@ fn parse_radix(digits: &str, radix: u32) -> Option<f64> {
     text.parse().ok()
 }
 
-pub(super) fn number_string(n: f64) -> String {
+pub(crate) fn number_string(n: f64) -> String {
     match n {
         n if n == f64::INFINITY => "Infinity".into(),
         n if n == f64::NEG_INFINITY => "-Infinity".into(),
@@ -370,6 +370,6 @@ pub(super) fn number_string(n: f64) -> String {
     }
 }
 
-pub(super) fn bit_number(n: f64) -> i32 {
+pub(crate) fn bit_number(n: f64) -> i32 {
     n.trunc().rem_euclid(4_294_967_296.0) as u32 as i32
 }

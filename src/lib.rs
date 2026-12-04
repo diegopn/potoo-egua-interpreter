@@ -2,12 +2,14 @@
 
 //! UI-independent interpreter for the Égua v1.3.16 programming language.
 
+mod analysis;
 mod builtins;
-mod lexer;
-mod parser;
-mod resolver;
 mod runtime;
-mod value;
+mod syntax;
+
+pub(crate) use analysis::resolver;
+pub(crate) use runtime::value;
+pub(crate) use syntax::{lexer, parser};
 
 use std::fmt::{self, Display, Formatter};
 use std::io::{self, Write};
