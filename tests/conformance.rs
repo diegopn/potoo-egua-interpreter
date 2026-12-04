@@ -65,6 +65,13 @@ fn dictionary_membership_rejects_values_that_override_the_prototype_constructor(
 }
 
 #[test]
+fn dictionary_length_and_prototype_membership_use_constant_property_names() {
+    let source = "escreva(tamanho({\"length\": 7}));\nescreva(\"constructor\" em {});";
+
+    assert_eq!(output(source), "7\nverdadeiro\n");
+}
+
+#[test]
 fn dictionary_bracket_access_converts_falsy_values_to_null() {
     let source = "var d = {\"zero\": 0, \"falso\": falso, \"vazio\": \"\", \"nulo\": nulo};\nescreva(d[\"zero\"]);\nescreva(d[\"falso\"]);\nescreva(d[\"vazio\"]);\nescreva(d[\"nulo\"]);\nescreva(d.zero);";
 

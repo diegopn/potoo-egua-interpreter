@@ -10,6 +10,20 @@ use crate::parser::{Expr, Statement, Stmt};
 use crate::value::{Class, Fields, Object, ObjectRef, Routine, Value, bit_number};
 use crate::{Diagnostic, Host, Location, ParsedProgram, Phase, Step};
 
+const CONSTRUCTOR_PROPERTY: [u16; 11] = [
+    b'c' as u16,
+    b'o' as u16,
+    b'n' as u16,
+    b's' as u16,
+    b't' as u16,
+    b'r' as u16,
+    b'u' as u16,
+    b'c' as u16,
+    b't' as u16,
+    b'o' as u16,
+    b'r' as u16,
+];
+
 pub(super) type Environment = Rc<RefCell<Scope>>;
 
 pub(super) struct Scope {
@@ -592,8 +606,7 @@ impl Runtime<'_> {
                         }
                         Object::Dictionary(values) => {
                             let key = key_string(&left);
-                            let constructor = "constructor".encode_utf16().collect::<Vec<_>>();
-                            if values.contains_key(constructor.as_slice()) {
+                            if values.contains_key(&CONSTRUCTOR_PROPERTY[..]) {
                                 return Err(self.error(
                                     operator.location,
                                     "Tipo de chamada inválida com 'em'.",

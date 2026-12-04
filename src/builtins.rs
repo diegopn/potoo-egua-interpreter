@@ -16,6 +16,14 @@ const MATH: &str = "matemática";
 const TEXT: &str = "textos";
 const TIME: &str = "tempo";
 const HTTP: &str = "requisição";
+const LENGTH_PROPERTY: [u16; 6] = [
+    b'l' as u16,
+    b'e' as u16,
+    b'n' as u16,
+    b'g' as u16,
+    b't' as u16,
+    b'h' as u16,
+];
 
 const GLOBAL_FUNCTIONS: &[&str] = &[
     "aleatório",
@@ -268,7 +276,7 @@ fn length(call: &Call<'_, '_, '_>) -> Result<Value> {
             Object::Class(..) => Ok(Value::Number(0.0)),
             Object::Instance(..) => Err(call.invalid()),
             Object::Dictionary(fields) | Object::Module(fields) => Ok(fields
-                .get(&"length".encode_utf16().collect::<Vec<_>>()[..])
+                .get(&LENGTH_PROPERTY)
                 .cloned()
                 .unwrap_or(Value::Undefined)),
         },
