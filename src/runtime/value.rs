@@ -10,7 +10,10 @@ use crate::parser::Function;
 use crate::runtime::Environment;
 
 #[derive(Clone, Default)]
-pub(crate) struct Fields {
+pub(crate) struct Fields(Option<Box<FieldData>>);
+
+#[derive(Clone, Default)]
+struct FieldData {
     order: Vec<Rc<[u16]>>,
     values: HashMap<Rc<[u16]>, Value>,
 }
@@ -21,29 +24,35 @@ impl Fields {
     }
 
     pub fn insert(&mut self, key: Rc<[u16]>, value: Value) -> Option<Value> {
-        if let Some(existing) = self.values.get_mut(key.as_ref()) {
+        let fields = self.0.get_or_insert_with(|| Box::new(FieldData::default()));
+        if let Some(existing) = fields.values.get_mut(key.as_ref()) {
             return Some(std::mem::replace(existing, value));
         }
-        self.order.push(key.clone());
-        self.values.insert(key, value)
+        fields.order.push(key.clone());
+        fields.values.insert(key, value)
     }
 
     pub fn get(&self, key: &[u16]) -> Option<&Value> {
-        self.values.get(key)
+        self.0.as_ref()?.values.get(key)
     }
 
     pub fn contains_key(&self, key: &[u16]) -> bool {
-        self.values.contains_key(key)
+        self.0
+            .as_ref()
+            .is_some_and(|fields| fields.values.contains_key(key))
     }
 
     pub fn iter(&self) -> impl Iterator<Item = (&Rc<[u16]>, &Value)> {
-        self.order.iter().map(|key| {
-            (
-                key,
-                self.values
-                    .get(key.as_ref())
-                    .expect("ordered field key has a value"),
-            )
+        self.0.iter().flat_map(|fields| {
+            fields.order.iter().map(move |key| {
+                (
+                    key,
+                    fields
+                        .values
+                        .get(key.as_ref())
+                        .expect("ordered field key has a value"),
+                )
+            })
         })
     }
 }

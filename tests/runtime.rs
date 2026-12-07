@@ -80,6 +80,77 @@ fn host_can_inspect_variables_at_statement_boundaries() {
 }
 
 #[test]
+fn host_can_disable_unused_statement_and_cancellation_hooks() {
+    #[derive(Default)]
+    struct QuietHost {
+        steps: usize,
+        cancellation_checks: usize,
+        output: Vec<String>,
+    }
+
+    impl Host for QuietHost {
+        fn write_line(&mut self, line: &str) -> io::Result<()> {
+            self.output.push(line.to_owned());
+            Ok(())
+        }
+
+        fn step_events_enabled(&self) -> bool {
+            false
+        }
+
+        fn cancellation_enabled(&self) -> bool {
+            false
+        }
+
+        fn on_step(&mut self, _step: &Step<'_>) -> ControlFlow<()> {
+            self.steps += 1;
+            ControlFlow::Break(())
+        }
+
+        fn cancelled(&mut self) -> bool {
+            self.cancellation_checks += 1;
+            true
+        }
+    }
+
+    let mut host = QuietHost::default();
+    run_with_host("escreva(5);", None, &mut host).unwrap();
+
+    assert_eq!(host.output, ["5"]);
+    assert_eq!(host.steps, 0);
+    assert_eq!(host.cancellation_checks, 0);
+}
+
+#[test]
+fn host_cancellation_remains_enabled_by_default() {
+    #[derive(Default)]
+    struct CancellingHost {
+        checks: usize,
+    }
+
+    impl Host for CancellingHost {
+        fn write_line(&mut self, _line: &str) -> io::Result<()> {
+            Ok(())
+        }
+
+        fn step_events_enabled(&self) -> bool {
+            false
+        }
+
+        fn cancelled(&mut self) -> bool {
+            self.checks += 1;
+            true
+        }
+    }
+
+    let mut host = CancellingHost::default();
+    let error = run_with_host("escreva(5);", None, &mut host).unwrap_err();
+
+    assert_eq!(error.phase, potoo_egua_interpreter::Phase::Cancelled);
+    assert_eq!(host.checks, 1);
+}
+
+#[test]
 fn session_keeps_globals_between_submissions() {
     let mut session = Session::default();
     let mut output = Vec::new();
@@ -139,6 +210,41 @@ fn module_import_uses_the_host_and_exports_module_values() {
     .unwrap();
 
     assert_eq!(host.0, ["10"]);
+}
+
+#[test]
+fn module_function_assignments_can_update_a_captured_global() {
+    struct ModuleHost(Vec<String>);
+
+    impl Host for ModuleHost {
+        fn write_line(&mut self, line: &str) -> io::Result<()> {
+            self.0.push(line.to_owned());
+            Ok(())
+        }
+
+        fn load_module(
+            &mut self,
+            _from: Option<&std::path::Path>,
+            path: &str,
+        ) -> io::Result<ModuleSource> {
+            assert_eq!(path, "contador.egua");
+            Ok(ModuleSource {
+                path: PathBuf::from("/virtual/contador.egua"),
+                source: "exports = {\"incrementar\": função() { contador = contador + 1; }};"
+                    .into(),
+            })
+        }
+    }
+
+    let mut host = ModuleHost(Vec::new());
+    run_with_host(
+        "var contador = 1; var modulo = importar(\"contador.egua\"); modulo.incrementar(); escreva(contador);",
+        None,
+        &mut host,
+    )
+    .unwrap();
+
+    assert_eq!(host.0, ["2"]);
 }
 
 #[test]

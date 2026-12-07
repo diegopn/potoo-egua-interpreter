@@ -8,6 +8,9 @@ repository = "https://github.com/diegopn/potoo-egua-interpreter"
 readme = "README.md"
 description = "Independent Rust interpreter for the Égua programming language"
 
+[profile.release]
+strip = "symbols"
+
 [lib]
 path = "src/lib.rs"
 

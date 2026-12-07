@@ -17,6 +17,14 @@ impl<W: Write> Host for Console<W> {
         writeln!(self.0, "{line}")
     }
 
+    fn step_events_enabled(&self) -> bool {
+        false
+    }
+
+    fn cancellation_enabled(&self) -> bool {
+        false
+    }
+
     fn load_module(&mut self, from: Option<&Path>, path: &str) -> io::Result<ModuleSource> {
         let base = from
             .and_then(Path::parent)
