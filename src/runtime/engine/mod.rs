@@ -230,7 +230,21 @@ fn find_scope(current: &Environment, name: &str) -> Option<Environment> {
 }
 
 fn find(scope: &Environment, name: &str) -> Option<Value> {
-    find_scope(scope, name)?.borrow().values.get(name).cloned()
+    let mut scope = scope.clone();
+    loop {
+        let parent = {
+            let current = scope.borrow();
+            if let Some(value) = current
+                .values
+                .get(name)
+                .filter(|value| !matches!(value, Value::Undefined))
+            {
+                return Some(value.clone());
+            }
+            current.parent.clone()?
+        };
+        scope = parent;
+    }
 }
 
 fn find_method(class: &ObjectRef, name: &str) -> Option<Routine> {
