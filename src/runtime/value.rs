@@ -10,7 +10,10 @@ use crate::parser::Function;
 use crate::runtime::Environment;
 
 #[derive(Clone, Default)]
-pub(super) struct Fields {
+pub(crate) struct Fields(Option<Box<FieldData>>);
+
+#[derive(Clone, Default)]
+struct FieldData {
     order: Vec<Rc<[u16]>>,
     values: HashMap<Rc<[u16]>, Value>,
 }
@@ -21,29 +24,35 @@ impl Fields {
     }
 
     pub fn insert(&mut self, key: Rc<[u16]>, value: Value) -> Option<Value> {
-        if let Some(existing) = self.values.get_mut(key.as_ref()) {
+        let fields = self.0.get_or_insert_with(|| Box::new(FieldData::default()));
+        if let Some(existing) = fields.values.get_mut(key.as_ref()) {
             return Some(std::mem::replace(existing, value));
         }
-        self.order.push(key.clone());
-        self.values.insert(key, value)
+        fields.order.push(key.clone());
+        fields.values.insert(key, value)
     }
 
     pub fn get(&self, key: &[u16]) -> Option<&Value> {
-        self.values.get(key)
+        self.0.as_ref()?.values.get(key)
     }
 
     pub fn contains_key(&self, key: &[u16]) -> bool {
-        self.values.contains_key(key)
+        self.0
+            .as_ref()
+            .is_some_and(|fields| fields.values.contains_key(key))
     }
 
     pub fn iter(&self) -> impl Iterator<Item = (&Rc<[u16]>, &Value)> {
-        self.order.iter().map(|key| {
-            (
-                key,
-                self.values
-                    .get(key.as_ref())
-                    .expect("ordered field key has a value"),
-            )
+        self.0.iter().flat_map(|fields| {
+            fields.order.iter().map(move |key| {
+                (
+                    key,
+                    fields
+                        .values
+                        .get(key.as_ref())
+                        .expect("ordered field key has a value"),
+                )
+            })
         })
     }
 }
@@ -57,10 +66,10 @@ impl FromIterator<(Rc<[u16]>, Value)> for Fields {
         fields
     }
 }
-pub(super) type ObjectRef = Rc<RefCell<Object>>;
+pub(crate) type ObjectRef = Rc<RefCell<Object>>;
 
 #[derive(Clone)]
-pub(super) enum Value {
+pub(crate) enum Value {
     Null,
     Undefined,
     Bool(bool),
@@ -71,13 +80,13 @@ pub(super) enum Value {
     Date(Rc<DateTime<Utc>>),
 }
 
-pub(super) struct Native {
+pub(crate) struct Native {
     pub library: &'static str,
     pub name: &'static str,
     pub arity: usize,
 }
 
-pub(super) enum Object {
+pub(crate) enum Object {
     List(Vec<Value>, Fields),
     Dictionary(Fields),
     Module(Fields),
@@ -87,7 +96,7 @@ pub(super) enum Object {
 }
 
 #[derive(Clone)]
-pub(super) struct Routine {
+pub(crate) struct Routine {
     pub name: Option<String>,
     pub declaration: Rc<Function>,
     pub closure: Environment,
@@ -96,7 +105,7 @@ pub(super) struct Routine {
     pub initializer: bool,
 }
 
-pub(super) struct Class {
+pub(crate) struct Class {
     pub name: String,
     pub parent: Option<ObjectRef>,
     pub methods: HashMap<String, Routine>,
@@ -359,7 +368,7 @@ fn parse_radix(digits: &str, radix: u32) -> Option<f64> {
     text.parse().ok()
 }
 
-pub(super) fn number_string(n: f64) -> String {
+pub(crate) fn number_string(n: f64) -> String {
     match n {
         n if n == f64::INFINITY => "Infinity".into(),
         n if n == f64::NEG_INFINITY => "-Infinity".into(),
@@ -370,6 +379,6 @@ pub(super) fn number_string(n: f64) -> String {
     }
 }
 
-pub(super) fn bit_number(n: f64) -> i32 {
+pub(crate) fn bit_number(n: f64) -> i32 {
     n.trunc().rem_euclid(4_294_967_296.0) as u32 as i32
 }

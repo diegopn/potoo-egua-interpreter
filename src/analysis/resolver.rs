@@ -18,7 +18,7 @@ struct Resolver<'src> {
     class: ClassContext,
 }
 
-pub(super) fn resolve(statements: &mut [Stmt]) -> Result<(), Diagnostic> {
+pub(crate) fn resolve(statements: &mut [Stmt]) -> Result<(), Diagnostic> {
     Resolver {
         scopes: Vec::new(),
         in_function: false,

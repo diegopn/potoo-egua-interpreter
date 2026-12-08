@@ -2,12 +2,14 @@
 
 //! UI-independent interpreter for the Égua v1.3.16 programming language.
 
+mod analysis;
 mod builtins;
-mod lexer;
-mod parser;
-mod resolver;
 mod runtime;
-mod value;
+mod syntax;
+
+pub(crate) use analysis::resolver;
+pub(crate) use runtime::value;
+pub(crate) use syntax::{lexer, parser};
 
 use std::fmt::{self, Display, Formatter};
 use std::io::{self, Write};
@@ -170,9 +172,21 @@ pub trait Host {
         ControlFlow::Continue(())
     }
 
+    /// Whether this host consumes statement events. Read once when execution begins.
+    /// Defaults to `true` to preserve step reporting for existing hosts.
+    fn step_events_enabled(&self) -> bool {
+        true
+    }
+
     /// Allows the host to cancel between statements and during library iterations.
     fn cancelled(&mut self) -> bool {
         false
+    }
+
+    /// Whether the runtime should poll [`Host::cancelled`]. Read once when execution begins.
+    /// Defaults to `true` to preserve cancellation checks for existing hosts.
+    fn cancellation_enabled(&self) -> bool {
+        true
     }
 
     /// Supplies the current time.
@@ -202,6 +216,14 @@ struct OutputHost<'a, W>(&'a mut W);
 impl<W: Write> Host for OutputHost<'_, W> {
     fn write_line(&mut self, line: &str) -> io::Result<()> {
         writeln!(self.0, "{line}")
+    }
+
+    fn step_events_enabled(&self) -> bool {
+        false
+    }
+
+    fn cancellation_enabled(&self) -> bool {
+        false
     }
 }
 
