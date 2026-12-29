@@ -9,10 +9,32 @@ impl Parser<'_> {
     }
 
     pub(super) fn expression(&mut self) -> Result<Expr, Diagnostic> {
+        if self.expression_depth == 0 {
+            self.expression_nodes = 0;
+        }
+        if self.expression_depth >= 64 {
+            return Err(self.syntax_error("Expressão muito profunda."));
+        }
+        self.expression_depth += 1;
+        let result = self.expression_inner();
+        self.expression_depth -= 1;
+        result
+    }
+
+    fn expression_node(&mut self) -> Result<(), Diagnostic> {
+        if self.expression_nodes >= 128 {
+            return Err(self.syntax_error("Expressão muito longa."));
+        }
+        self.expression_nodes += 1;
+        Ok(())
+    }
+
+    fn expression_inner(&mut self) -> Result<Expr, Diagnostic> {
         let expression = self.binary(0)?;
         let Some(operator) = self.eat(Kind::Assign) else {
             return Ok(expression);
         };
+        self.expression_node()?;
         let value = Box::new(self.expression()?);
         match expression {
             Expr::Name(name, _) if name.kind == Kind::Name => Ok(Expr::Assign(name, None, value)),
@@ -32,6 +54,7 @@ impl Parser<'_> {
             if precedence < minimum {
                 break;
             }
+            self.expression_node()?;
             let operator = self.advance();
             let right = self.binary(precedence + 1)?;
             left = Expr::Binary(Box::new(left), operator, Box::new(right));
@@ -41,6 +64,7 @@ impl Parser<'_> {
 
     fn unary(&mut self) -> Result<Expr, Diagnostic> {
         if matches!(self.current().kind, Kind::Minus | Kind::Bang | Kind::BitNot) {
+            self.expression_node()?;
             let operator = self.advance();
             return Ok(Expr::Unary(operator, Box::new(self.unary()?)));
         }
@@ -48,6 +72,7 @@ impl Parser<'_> {
         loop {
             expression = match self.current().kind {
                 Kind::LeftParen => {
+                    self.expression_node()?;
                     self.advance();
                     let mut arguments = Vec::new();
                     if !self.at(Kind::RightParen) {
@@ -68,6 +93,7 @@ impl Parser<'_> {
                     Expr::Call(Box::new(expression), close.location, arguments)
                 }
                 Kind::Dot => {
+                    self.expression_node()?;
                     self.advance();
                     // The time library documents a method named `pausa`.
                     let name = if self.at(Kind::Break) {
@@ -78,6 +104,7 @@ impl Parser<'_> {
                     Expr::Get(Box::new(expression), name)
                 }
                 Kind::LeftSquare => {
+                    self.expression_node()?;
                     self.advance();
                     let index = self.expression()?;
                     let close = self.expect(Kind::RightSquare, "Esperado ']' após o índice.")?;

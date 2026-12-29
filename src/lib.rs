@@ -200,6 +200,7 @@ pub trait Host {
     }
 
     /// Waits for a duration. Hosts may interrupt by returning `ErrorKind::Interrupted`.
+    /// When cancellation is enabled, the runtime requests waits of at most 50 ms.
     fn wait(&mut self, duration: Duration) -> io::Result<()> {
         std::thread::sleep(duration);
         Ok(())

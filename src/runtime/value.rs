@@ -111,6 +111,34 @@ pub(crate) struct Class {
     pub methods: HashMap<String, Routine>,
 }
 
+fn inspect_text(text: &str) -> String {
+    let quote = if text.contains('\'') && !text.contains('"') {
+        '"'
+    } else {
+        '\''
+    };
+    let mut result = String::with_capacity(text.len() + 2);
+    result.push(quote);
+    for character in text.chars() {
+        match character {
+            '\n' => result.push_str("\\n"),
+            '\r' => result.push_str("\\r"),
+            '\t' => result.push_str("\\t"),
+            '\\' => result.push_str("\\\\"),
+            c if c == quote => {
+                result.push('\\');
+                result.push(c);
+            }
+            c if c.is_control() => {
+                let _ = write!(result, "\\u{{{:04x}}}", c as u32);
+            }
+            c => result.push(c),
+        }
+    }
+    result.push(quote);
+    result
+}
+
 impl Value {
     pub fn text(value: &str) -> Self {
         Self::Text(value.encode_utf16().collect())
@@ -218,7 +246,7 @@ impl Value {
             Self::Undefined => "undefined".into(),
             Self::Bool(b) => b.to_string(),
             Self::Number(n) => number_string(*n),
-            Self::Text(s) if output && nested => format!("{:?}", String::from_utf16_lossy(s)),
+            Self::Text(s) if output && nested => inspect_text(&String::from_utf16_lossy(s)),
             Self::Text(s) => String::from_utf16_lossy(s),
             Self::Native(_) => "<função>".into(),
             Self::Date(d) => d.to_rfc3339(),
@@ -249,6 +277,26 @@ impl Value {
                             format!("[ {} ]", parts.join(", "))
                         } else {
                             parts.join(",")
+                        }
+                    }
+                    Object::Dictionary(fields) if output && nested => {
+                        let parts: Vec<_> = fields
+                            .iter()
+                            .map(|(key, value)| {
+                                let key = String::from_utf16_lossy(key);
+                                let mut chars = key.chars();
+                                let identifier = chars
+                                    .next()
+                                    .is_some_and(|c| c.is_alphabetic() || matches!(c, '_' | '$'))
+                                    && chars.all(|c| c.is_alphanumeric() || matches!(c, '_' | '$'));
+                                let key = if identifier { key } else { inspect_text(&key) };
+                                format!("{key}: {}", value.format(true, true, seen))
+                            })
+                            .collect();
+                        if parts.is_empty() {
+                            "{}".into()
+                        } else {
+                            format!("{{ {} }}", parts.join(", "))
                         }
                     }
                     Object::Dictionary(_) => "[object Object]".into(),

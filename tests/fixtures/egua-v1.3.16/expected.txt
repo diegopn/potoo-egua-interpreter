@@ -1,0 +1,314 @@
+--------------------------------
+Testes Internos - Linguagem Egua
+--------------------------------
+|
+----------------------------
+Iniciando Teste: Se - Se Não
+----------------------------
+Se - Se não: OK!
+|
+------------------------
+Iniciando Teste: Enquanto
+------------------------
+Enquanto: OK!
+|
+--------------------
+Iniciando Teste: Para
+--------------------
+Para: OK!
+|
+-----------------------------
+Iniciando Teste: Faça - Enquanto
+-----------------------------
+Faça - Enquanto: OK!
+|
+--------------------
+Iniciando Teste: Caso - Escolha
+--------------------
+Caso - Escolha: OK!
+|
+--------------------
+Iniciando Teste: Tente - Pegue
+--------------------
+Tente - Pegue: OK!
+ 
+|
+--------------------
+Iniciando Teste: Classe
+--------------------
+Correndo Loucamente
+Au Au Au Au
+Classe: OK!
+ 
+----------------------------
+Teste terminado com 0 erro(s)!
+----------------------------
+--------------------------------
+Testes Internos - Biblioteca Matemática
+--------------------------------
+|
+--------------------------------
+Função gerar_pontos_abscissa:
+[ -3, -1, 1, 3, 5, 7, 9 ]
+|
+--------------------------------
+Função fun1R:
+-1.5
+|
+--------------------------------
+Função fun2R:
+[ 3, 2 ]
+|
+--------------------------------
+Função aprox:
+1
+|
+--------------------------------
+Função número_ocorrências():
+1
+|
+--------------------------------
+Função max():
+5
+|
+--------------------------------
+Função min():
+1
+|
+--------------------------------
+Função sen:
+-0.3048106211022167
+|
+--------------------------------
+Função cos:
+-0.9524129804151563
+|
+--------------------------------
+Função tan:
+0.320040389379563
+|
+--------------------------------
+Função arc_sen:
+NaN
+|
+--------------------------------
+Função arcos:
+NaN
+|
+--------------------------------
+Função arc_tan:
+1.554131203080956
+|
+--------------------------------
+Função exp:
+22026.465794806718
+|
+--------------------------------
+Função log:
+2.302585092994046
+|
+--------------------------------
+Função potência:
+8
+|
+--------------------------------
+Função raizq:
+7
+|
+--------------------------------
+Função velocidade_média:
+3
+|
+--------------------------------
+Função delta_s:
+20
+|
+--------------------------------
+Função delta_t:
+20
+|
+--------------------------------
+Função aceleração:
+0.5
+|
+--------------------------------
+Função mrufh:
+[ 'Função: 0+(30)*t\nPosições: 0,30,60,90,120,150,180,210,240,270,300,330,360,390,420,450' ]
+|
+--------------------------------
+Função mruv:
+[ 0, 15, 30, 45, 60, 75, 90, 105, 120, 135, 150, 165, 180, 195, 210, 225, 240, 255, 270, 285, 300, 315, 330, 345, 360, 375, 390, 405, 420, 435 ]
+--------------------------------
+Função moda:
+[ 2 ]
+[ 2, 3 ]
+[ 1, 2, 3, 4, 5 ]
+|
+--------------------------------
+Testes Funções Internas - Linguagem Egua
+--------------------------------
+|
+--------------------------------
+Função interna: Tamanho
+3
+|
+--------------------------------
+Função interna: Texto
+123
+|
+--------------------------------
+Função interna: Real
+123.05
+|
+--------------------------------
+Função interna: Inteiro
+50
+|
+--------------------------------
+Função interna: Ordenar
+[ 1, 2, 3, 4, 5 ]
+|
+--------------------------------
+Função interna: Aleatório
+0.7415648787718233
+|
+--------------------------------
+Função interna: Aleatório Entre
+2
+1
+|
+--------------------------------
+Teste terminado com 0 erro(s)!
+----------------------------
+Testando estado de função e classe
+<função a>
+<classe Animal>
+----------------------------
+Testando para_cada
+1
+2
+3
+Testando mapear
+[ 2, 4, 6 ]
+Testando filtrar
+[ 2 ]
+Testando reduzir
+123
+Testando encontrar
+nulo
+Testando encontrar_índice
+2
+Testando encontrar
+nulo
+Testando encontrar_índice
+2
+Testando encontrar_último
+3
+Testando encontrar_último_índice
+2
+Testando encontrar_último (sem correspondência, deve ser nulo)
+TESTE: encontrar_último sem correspondência: passou!
+TESTE: encontrar_último_índice sem correspondência: passou!
+Testando incluído
+verdadeiro
+Testando algum
+falso
+Testando todos
+verdadeiro
+----------------------------
+--------------------------------
+Testes Internos - Biblioteca Textos
+--------------------------------
+|
+TESTE: letras_minúsculas: passou!
+TESTE: letras_maiúsculas: passou!
+TESTE: letras: passou!
+TESTE: dígitos: passou!
+TESTE: pontuações: passou!
+TESTE: função maiúsculo(): passou!
+TESTE: função minúsculo(): passou!
+TESTE: função contém(): passou!
+TESTE: função formate(): passou!
+TESTE: função dividir(): passou!
+TESTE: função tamanho(): passou!
+TESTE: função repita(): passou!
+TESTE: função substituir(): passou!
+TESTE: função busca(): passou!
+TESTE: função apara(): passou!
+TESTE: função caractere_em(): passou!
+TESTE: função código_em(): passou!
+TESTE: função fatiar(): passou!
+TESTE: função começa_com(): passou!
+TESTE: função termina_com(): passou!
+TESTE: função preencha_início(): passou!
+TESTE: função preencha_fim(): passou!
+TESTE: função substituir_tudo(): passou!
+TESTE: função busca() com caracteres especiais: passou!
+correspondente à opção 2
+Sem opção correspondente
+----------------------------
+  terminado com 0 erro(s)!
+----------------------------
+--------------------------------
+Testes Internos - Biblioteca Requisicao
+--------------------------------
+|
+TESTE: módulo requisição: importado com sucesso!
+TESTE: funções obter, enviar, atualizar, excluir: OK!
+----------------------------
+  terminado com 0 erro(s)!
+----------------------------
+--------------------------------
+Testes Internos - Biblioteca Tempo
+--------------------------------
+|
+TESTE: tempo.agora(): passou!
+TESTE: tempo.segundos/minutos/horas(): passou!
+TESTE: tempo.texto_para_data() com data válida: passou!
+TESTE: tempo.texto_para_data() rejeita data inexistente: passou!
+TESTE: tempo.dia(): passou!
+TESTE: tempo.mes(): passou!
+TESTE: tempo.ano(): passou!
+TESTE: tempo.dia_da_semana(): passou!
+TESTE: tempo.formate_data(): passou!
+TESTE: tempo.diferença(): passou!
+----------------------------
+  terminado com 0 erro(s)!
+----------------------------
+--------------------------------
+Testes Internos - Expansão Matemática
+--------------------------------
+|
+TESTE: arredondar(): passou!
+TESTE: teto(): passou!
+TESTE: absoluto(): passou!
+TESTE: sinal(): passou!
+TESTE: raiz_cubica(): passou!
+TESTE: log_base2(): passou!
+TESTE: log_base10(): passou!
+TESTE: sen_hiperbolico(): passou!
+TESTE: cos_hiperbolico(): passou!
+TESTE: tan_hiperbolico(): passou!
+TESTE: fatorial(-1) lança erro: passou!
+TESTE: fatorial(): passou!
+TESTE: eh_par(): passou!
+TESTE: eh_impar(): passou!
+TESTE: somatorio(): passou!
+TESTE: produto(): passou!
+----------------------------
+  terminado com 0 erro(s)!
+----------------------------
+--------------------------------
+Testes de Regressão - Bugs Corrigidos
+--------------------------------
+|
+TESTE: tamanho('5') retorna 1: passou!
+TESTE: aleatório_entre(0, 5): passou!
+TESTE: reduzir com padrão 0: passou!
+TESTE: incluído() com igualdade estrita: passou!
+TESTE: mediana([5,1,3,2,4]): passou!
+TESTE: aprox() com vetor: passou!
+TESTE: atributos e propriedades preservam valores falsy: passou!
+----------------------------
+  terminado com 0 erro(s)!
+----------------------------

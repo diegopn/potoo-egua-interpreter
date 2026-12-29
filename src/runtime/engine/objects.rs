@@ -164,6 +164,7 @@ impl Runtime<'_> {
             return Ok(());
         }
         let original = items.len();
+        self.poll(at)?;
         items
             .try_reserve(length - original)
             .map_err(|_| self.error(at, "Não foi possível expandir o vetor."))?;

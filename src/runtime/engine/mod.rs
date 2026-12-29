@@ -3,6 +3,7 @@ use std::collections::HashMap;
 use std::io;
 use std::path::{Path, PathBuf};
 use std::rc::{Rc, Weak};
+use std::time::Duration;
 
 use crate::builtins;
 use crate::lexer::{Kind, Token};
@@ -180,6 +181,27 @@ impl Runtime<'_> {
             return Err(self.cancelled(at));
         }
         Ok(())
+    }
+
+    pub fn wait(&mut self, at: Location, duration: Duration) -> Result<()> {
+        if !self.check_cancellation {
+            return self
+                .host
+                .wait(duration)
+                .map_err(|error| self.host_error(at, error));
+        }
+        let mut remaining = duration;
+        loop {
+            self.poll(at)?;
+            let interval = remaining.min(Duration::from_millis(50));
+            self.host
+                .wait(interval)
+                .map_err(|error| self.host_error(at, error))?;
+            remaining -= interval;
+            if remaining.is_zero() {
+                return self.poll(at);
+            }
+        }
     }
 
     pub fn object(&mut self, object: Object) -> Value {

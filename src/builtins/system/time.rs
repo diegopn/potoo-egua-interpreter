@@ -101,10 +101,7 @@ pub(in crate::builtins) fn time(call: Call<'_, '_, '_>) -> Result<Value> {
             if !millis.is_nan() {
                 let duration = Duration::try_from_secs_f64(millis.ceil() / 1000.0)
                     .map_err(|_| call.invalid())?;
-                call.runtime
-                    .host
-                    .wait(duration)
-                    .map_err(|error| call.runtime.host_error(call.at, error))?;
+                call.runtime.wait(call.at, duration)?;
             }
             Ok(Value::Undefined)
         }

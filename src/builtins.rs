@@ -237,6 +237,9 @@ fn global(mut call: Call<'_, '_, '_>) -> Result<Value> {
                 call.poll()?;
                 let mut swapped = false;
                 for index in 1..count {
+                    if index % 256 == 0 {
+                        call.poll()?;
+                    }
                     let left = item(list, index - 1).unwrap_or(Value::Undefined);
                     let right = item(list, index).unwrap_or(Value::Undefined);
                     if js_greater(&left, &right) {
