@@ -56,6 +56,12 @@ impl Parser<'_> {
             }
             self.expression_node()?;
             let operator = self.advance();
+            if matches!(self.current().kind, Kind::Plus | Kind::Minus) {
+                return Err(self.current().location.error(
+                    Phase::Syntax,
+                    "use parênteses no operando com sinal, por exemplo 3 + (-2)",
+                ));
+            }
             let right = self.binary(precedence + 1)?;
             left = Expr::Binary(Box::new(left), operator, Box::new(right));
         }

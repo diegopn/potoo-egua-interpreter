@@ -1,6 +1,6 @@
 # Égua reference coverage
 
-This crate targets Égua v1.3.16. It implements a source interpreter and CLI; it does not reproduce the upstream editor or JavaScript runtime internals in full.
+This crate targets Égua v1.3.16. The upstream test fixture is preserved unchanged. Its execution test groups two signed operands to follow Potoo’s rule for signs after binary operators. It implements a source interpreter and CLI; it does not reproduce the upstream editor or JavaScript runtime internals in full.
 
 | Reference area | Implemented profile | Boundary or validation status |
 | --- | --- | --- |
