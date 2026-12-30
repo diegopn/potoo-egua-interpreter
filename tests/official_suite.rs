@@ -37,8 +37,44 @@ fn official_v1_3_16_suite_with_potoo_signed_operands_matches_reference_output() 
     assert_eq!(source.matches("m.sinal(-5) != -1").count(), 1);
     let source = source.replace("m.sinal(-5) != -1", "m.sinal(-5) != (-1)");
     run_with_host(&source, None, &mut host).unwrap();
-    assert_eq!(
-        host.output,
-        include_str!("fixtures/egua-v1.3.16/expected.txt")
-    );
+    let expected = include_str!("fixtures/egua-v1.3.16/expected.txt").replace("\r\n", "\n");
+    let actual = host.output.replace("\r\n", "\n");
+    assert_eq!(actual.ends_with('\n'), expected.ends_with('\n'));
+    let actual_lines: Vec<_> = actual.lines().collect();
+    let expected_lines: Vec<_> = expected.lines().collect();
+    assert_eq!(actual_lines.len(), expected_lines.len());
+    for (index, (actual, expected)) in actual_lines.iter().zip(&expected_lines).enumerate() {
+        assert!(
+            reference_line_matches(actual, expected),
+            "line {}: expected {expected:?}, got {actual:?}",
+            index + 1
+        );
+    }
+}
+
+fn reference_line_matches(actual: &str, expected: &str) -> bool {
+    if actual == expected {
+        return true;
+    }
+    // Floating-point library results can differ by a few ULPs across platforms.
+    if !actual.contains('.') || !expected.contains('.') {
+        return false;
+    }
+    match (actual.parse::<f64>(), expected.parse::<f64>()) {
+        (Ok(actual), Ok(expected)) if actual.is_finite() && expected.is_finite() => {
+            (actual - expected).abs() <= 8.0 * f64::EPSILON * expected.abs().max(1.0)
+        }
+        _ => false,
+    }
+}
+
+#[test]
+fn reference_comparison_only_tolerates_small_float_differences() {
+    assert!(reference_line_matches(
+        "0.3200403893795629",
+        "0.320040389379563"
+    ));
+    assert!(!reference_line_matches("0.32", "0.33"));
+    assert!(!reference_line_matches("value 1.0", "value 1.00"));
+    assert!(!reference_line_matches("11", "12"));
 }
