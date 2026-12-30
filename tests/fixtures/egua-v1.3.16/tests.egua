@@ -1,0 +1,1741 @@
+escreva("--------------------------------");
+escreva("Testes Internos - Linguagem Egua");
+escreva("--------------------------------");
+escreva("|");
+
+var erros = 0;
+
+função iniciar_testes(){
+  escreva(teste_se_senão());
+  escreva("|");
+  escreva(teste_enquanto());
+  escreva("|");
+  escreva(teste_para());
+  escreva("|");
+  escreva(teste_faca_enquanto());
+  escreva("|");
+  escreva(teste_caso_escolha());
+  escreva("|");
+  escreva(teste_tente_pegue());
+  escreva("|");
+  escreva(teste_classe());
+}
+
+função teste_se_senão(){
+  escreva("----------------------------");
+  escreva("Iniciando Teste: Se - Se Não");
+  escreva("----------------------------");
+  var a = 1;
+  var b = 1;
+  se (a == b)
+    retorna("Se - Se não: OK!");
+  senão {
+    erros = erros + 1;
+    retorna("Se - Se não: ERRO!");
+  }
+}
+
+função teste_enquanto(){
+  escreva("------------------------");
+  escreva("Iniciando Teste: Enquanto");
+  escreva("------------------------");
+  var a = 0;
+  enquanto(a<5){
+    a = a + 1;
+  }
+  se (a == 5)
+    retorna("Enquanto: OK!");
+  senão {
+    erros = erros + 1;
+    retorna("Enquanto: ERRO!");
+  }
+  escreva(a);
+}
+
+função teste_para(){
+  escreva("--------------------");
+  escreva("Iniciando Teste: Para");
+  escreva("--------------------");
+  var a = 0;
+  para (var i = 0; i < 5; i = i + 1) {
+  a = a + 1;
+  }
+  se (a == 5)
+    retorna("Para: OK!");
+  senão {
+    erros = erros + 1;
+    retorna("Para: ERRO!");
+  }
+}
+
+função teste_faca_enquanto(){
+  escreva("-----------------------------");
+  escreva("Iniciando Teste: Faça - Enquanto");
+  escreva("-----------------------------");
+  var a = 0;
+  fazer {
+    a = a + 1;
+  } enquanto(a<5){
+  }
+  se (a == 5)
+    retorna("Faça - Enquanto: OK!");
+  senão {
+    erros = erros + 1;
+    retorna("Faça - Enquanto: ERRO!");
+  }
+}
+
+função teste_caso_escolha(){
+  escreva("--------------------");
+  escreva("Iniciando Teste: Caso - Escolha");
+  escreva("--------------------");
+  escolha(1){
+    caso 1: 
+    retorna("Caso - Escolha: OK!");  
+    caso 2:
+    retorna("Caso - Escolha: ERRO!");
+  }
+}
+
+função teste_tente_pegue(){
+  escreva("--------------------");
+  escreva("Iniciando Teste: Tente - Pegue");
+  escreva("--------------------");
+  tente {
+  1 > "1";
+  escreva("Tente - Pegue: ERRO!");
+  } pegue {
+  escreva("Tente - Pegue: OK!");
+  } finalmente {
+  retorna(" ");  
+  }
+}
+
+função teste_classe(){
+  escreva("--------------------");
+  escreva("Iniciando Teste: Classe");
+  escreva("--------------------");
+  tente{
+  classe Animal {
+    correr() {
+      escreva("Correndo Loucamente");
+    }
+  }
+  classe Cachorro herda Animal {
+    latir() {
+      escreva("Au Au Au Au");
+    }
+  }
+  var nome_do_cachorro = Cachorro();
+  nome_do_cachorro.correr();
+  nome_do_cachorro.latir();
+  escreva("Classe: OK!");
+  } pegue {
+  escreva("Classe: ERRO!");  
+  } finalmente {
+  retorna(" ");
+  }
+}
+
+iniciar_testes();
+escreva("----------------------------");
+escreva("Teste terminado com " + texto(erros) + " erro(s)!");
+escreva("----------------------------");
+
+
+escreva("--------------------------------");
+escreva("Testes Internos - Biblioteca Matemática");
+escreva("--------------------------------");
+escreva("|");
+
+var erros_m = 0;
+
+
+var m = importar("matemática");
+var nula = nulo;
+
+var o = [1,1,2,3,15];
+var p = [2,6,7,10,20];
+
+
+função teste_gerar_pontos_abscissa() {
+  var pontos_abscissa = m.gerar_pontos_abscissa(2,3);
+
+  se (pontos_abscissa != nula)
+    escreva (pontos_abscissa);
+  senão {
+    erros_m = erros_m+1;
+    escreva(erros_m);
+  }
+}
+
+função teste_fun1r(){
+  var fun1R = m.fun1R(2,3);
+  
+  se (fun1R != nula)
+        escreva (fun1R);
+      senão {
+        erros_m = erros_m+1;
+        escreva(erros_m);
+      }
+}
+
+função teste_fun2r(){
+  var fun2R = m.fun2R(1,-5,6);
+  
+  se (fun2R != nula)
+    escreva (fun2R);
+  senão {
+    erros_m = erros_m+1;
+    escreva(erros_m);
+  }
+}
+
+função teste_aprox(){
+  var aprox = m.aprox(1,10);
+  
+  se (aprox != nula)
+        escreva (aprox);
+  senão {
+        erros_m = erros_m+1;
+        escreva(erros_m);
+
+    }
+}
+
+
+função teste_sen(){
+  var sen = m.sen(60);
+  
+  se (sen != nula)
+        escreva (sen);
+      senão {
+        erros_m = erros_m+1;
+        escreva(erros_m);
+      }
+}
+
+função teste_cos(){
+  var cos = m.cos(60);
+  
+  se (cos != nula)
+        escreva (cos);
+      senão {
+        erros_m = erros_m+1;
+        escreva(erros_m);
+      }
+}
+
+função teste_tan(){
+  var tan = m.tan(60);
+
+  se (tan != nula)
+    escreva (tan);
+  senão {
+    erros_m = erros_m+1;
+    escreva(erros_m);
+  }
+}
+
+função teste_arc_sen(){
+  var arsen = m.arc_sen(60);
+
+  se (arsen != nula)
+    escreva (arsen);
+  senão {
+    erros_m = erros_m+1;
+    escreva(erros_m);
+  }
+}
+
+função teste_arcos(){
+  var arcos = m.arcos(60);
+
+  se (arcos != nula)
+    escreva (arcos);
+  senão {
+    erros_m = erros_m+1;
+    escreva(erros_m);
+  }
+}
+
+função teste_arc_tan(){
+  var artan = m.arc_tan(60);
+
+  se (artan != nula)
+    escreva (artan);
+  senão {
+    erros_m = erros_m+1;
+    escreva(erros_m);
+  }
+}
+
+função teste_exp(){
+  var exp = m.exp(10);
+
+  se (exp != nula)
+    escreva (exp);
+  senão {
+    erros_m = erros_m+1;
+    escreva(erros_m);
+  }
+}
+
+função teste_log(){
+  var log = m.log(10);
+  
+  se (log != nula)
+    escreva(log);
+  senão {
+    erros_m = erros_m+1;
+    escreva(erros_m);
+  }
+}
+
+função teste_potência(){
+  var pot = m.potência(2,3);
+  
+  se (pot != nula)
+    escreva(pot);
+  senão {
+    erros_m = erros_m+1;
+    escreva(erros_m);
+  }
+}
+
+função teste_raizq(){
+  var raizq = m.raizq(49);
+
+  se (raizq != nula)
+    escreva(raizq);
+  senão {
+    erros_m = erros_m+1;
+    escreva(erros_m);
+  }
+}
+
+função teste_velocidade_média(){
+  var vmed = m.velocidade_média(30,10);
+
+  se (vmed != nula)
+    escreva(vmed);
+  senão {
+    erros_m = erros_m+1;
+    escreva(erros_m);
+  }
+}
+
+função teste_delta_s(){
+  var deltas = m.delta_s(10,30);
+
+  se (deltas != nula)
+    escreva(deltas);
+  senão {
+    erros_m = erros_m+1;
+    escreva(erros_m);
+  }
+}
+
+função teste_delta_t(){
+  var deltat = m.delta_t(10,30);
+
+  se (deltat != nula)
+    escreva(deltat);
+  senão {
+    erros_m = erros_m+1;
+    escreva(erros_m);
+  }
+}
+
+função teste_aceleração(){
+  var acel= m.aceleração(30,0,60,0);
+  
+  se (acel != nula)
+    escreva(acel);
+  senão {
+    erros_m = erros_m+1;
+    escreva(erros_m);
+  }
+}
+
+função teste_mrufh(){
+  var mrufh = m.mrufh(0,30,15);
+
+  se (mrufh != nula)
+    escreva(mrufh);
+  senão {
+    erros_m = erros_m+1;
+    escreva(erros_m);
+  }
+}
+
+função teste_mruv(){
+  var mruvvel = m.mruv(0,30,15,2);
+
+  se (mruvvel != nula)
+    escreva(mruvvel);
+  senão {
+    erros_m = erros_m+1;
+    escreva(erros_m);
+  }
+}
+
+função teste_moda(){
+  var i = [1,2,2,3,4];
+  var moda_um = m.moda(i);
+  var j = [1,2,2,3,3];
+  var moda_dois = m.moda(j);
+  var k = [1,2,3,4,5];
+  var moda_tres = m.moda(k);
+  
+  se (moda_um[0] == 2)
+    escreva(moda_um);
+  senão {
+    erros_m = erros_m+1;
+    escreva(erros_m);
+  }
+  se (moda_dois[0] == 2 e moda_dois[1] == 3)
+    escreva(moda_dois);
+  senão {
+    erros_m = erros_m+1;
+    escreva(erros_m);
+  }
+
+  se (moda_tres)
+    escreva(moda_tres);
+  senão {
+    erros_m = erros_m+1;
+    escreva(erros_m);
+  }
+}
+
+escreva("--------------------------------");
+escreva("Função gerar_pontos_abscissa:");
+teste_gerar_pontos_abscissa();
+escreva("|");
+escreva("--------------------------------");
+escreva("Função fun1R:");
+teste_fun1r();
+escreva("|");
+escreva("--------------------------------");
+escreva("Função fun2R:");
+teste_fun2r();
+escreva("|");
+escreva("--------------------------------");
+escreva("Função aprox:");
+teste_aprox();
+
+escreva("|");
+escreva("--------------------------------");
+escreva("Função número_ocorrências():");
+escreva(m.número_ocorrências([1, 2, 3, 4, 5], 3));
+
+escreva("|");
+escreva("--------------------------------");
+escreva("Função max():");
+escreva(m.max([1, 2, 3, 4, 5]));
+
+escreva("|");
+escreva("--------------------------------");
+escreva("Função min():");
+escreva(m.min([1, 2, 3, 4, 5]));
+
+escreva("|");
+escreva("--------------------------------");
+escreva("Função sen:");
+teste_sen();
+escreva("|");
+escreva("--------------------------------");
+escreva("Função cos:");
+teste_cos();
+escreva("|");
+escreva("--------------------------------");
+escreva("Função tan:");
+teste_tan();
+escreva("|");
+escreva("--------------------------------");
+escreva("Função arc_sen:");
+teste_arc_sen();
+escreva("|");
+escreva("--------------------------------");
+escreva("Função arcos:");
+teste_arcos();
+escreva("|");
+escreva("--------------------------------");
+escreva("Função arc_tan:");
+teste_arc_tan();
+escreva("|");
+escreva("--------------------------------");
+escreva("Função exp:");
+teste_exp();
+escreva("|");
+escreva("--------------------------------");
+escreva("Função log:");
+teste_log();
+escreva("|");
+escreva("--------------------------------");
+escreva("Função potência:");
+teste_potência();
+escreva("|");
+escreva("--------------------------------");
+escreva("Função raizq:");
+teste_raizq();
+escreva("|");
+escreva("--------------------------------");
+escreva("Função velocidade_média:");
+teste_velocidade_média();
+escreva("|");
+escreva("--------------------------------");
+escreva("Função delta_s:");
+teste_delta_s();
+escreva("|");
+escreva("--------------------------------");
+escreva("Função delta_t:");
+teste_delta_t();
+escreva("|");
+escreva("--------------------------------");
+escreva("Função aceleração:");
+teste_aceleração();
+escreva("|");
+escreva("--------------------------------");
+escreva("Função mrufh:");
+teste_mrufh();
+escreva("|");
+escreva("--------------------------------");
+escreva("Função mruv:");
+teste_mruv();
+escreva("--------------------------------");
+escreva("Função moda:");
+teste_moda();
+escreva("|");
+
+escreva("--------------------------------");
+escreva("Testes Funções Internas - Linguagem Egua");
+escreva("--------------------------------");
+escreva("|");
+
+função teste_tamanho(){
+  var array = [1,2,3];
+  var tam = tamanho(array);
+
+  se (tam != nula)
+    escreva(tam);
+  senão {
+    erros_m = erros_m+1;
+    escreva(erros_m);
+  }
+}
+
+função teste_texto(){
+  var t = 123;
+  var text = texto(t);
+
+  se (text != nula)
+    escreva(text);
+  senão {
+    erros_m = erros_m+1;
+    escreva(erros_m);
+  }
+}
+
+função teste_real(){
+  var n = '123.05';
+  var rel = real(n);
+
+  se (rel != nula)
+    escreva(rel);
+  senão {
+    erros_m = erros_m+1;
+    escreva(erros_m);
+  }
+}
+
+função teste_inteiro(){
+  var i = '50.56';
+  var int = inteiro(i);
+
+  se (int != nula)
+    escreva(int);
+  senão {
+    erros_m = erros_m+1;
+    escreva(erros_m);
+  }
+}
+
+função teste_ordenar(){
+  var i = [4,2,1,5,3];
+  var ord = ordenar(i);
+
+  se (ord != nula)
+    escreva(ord);
+  senão {
+    erros_m = erros_m+1;
+    escreva(erros_m);
+  }
+}
+
+função teste_aleatório(){
+  var ran = aleatório();
+  se (ran != nula)
+    escreva(ran);
+  senão {
+    erros_m = erros_m+1;
+    escreva(erros_m);
+  }
+}
+
+função teste_aleatório_entre(){
+  var ran = aleatório_entre(3);
+
+  se (ran < 3) {
+    escreva(ran);
+  } senão {
+    erros_m = erros_m+1;
+    escreva(erros_m);
+  }
+
+  var ran2 = aleatório_entre(1,3);
+
+  se (ran2 >= 1) {
+    se (ran2 < 3) {
+      escreva(ran2);
+    } senão {
+      erros_m = erros_m+1;
+      escreva(erros_m);
+    }
+  } senão {
+    erros_m = erros_m+1;
+    escreva(erros_m);
+  }
+}
+
+escreva("--------------------------------");
+escreva("Função interna: Tamanho");
+teste_tamanho();
+escreva("|");
+escreva("--------------------------------");
+escreva("Função interna: Texto");
+teste_texto();
+escreva("|");
+escreva("--------------------------------");
+escreva("Função interna: Real");
+teste_real();
+escreva("|");
+escreva("--------------------------------");
+escreva("Função interna: Inteiro");
+teste_inteiro();
+escreva("|");
+escreva("--------------------------------");
+escreva("Função interna: Ordenar");
+teste_ordenar();
+escreva("|");
+escreva("--------------------------------");
+escreva("Função interna: Aleatório");
+teste_aleatório();
+escreva("|");
+escreva("--------------------------------");
+escreva("Função interna: Aleatório Entre");
+teste_aleatório_entre();
+escreva("|");
+escreva("--------------------------------");
+escreva("Teste terminado com " + texto(erros_m) + " erro(s)!");
+escreva("----------------------------");
+
+escreva("Testando estado de função e classe");
+função a(){
+    retorna 1;
+}
+
+escreva(a);
+
+classe Animal {
+  correr() {
+      escreva("Correndo Loucamente");
+  }
+} 
+
+escreva(Animal);
+escreva("----------------------------");
+
+escreva("Testando para_cada");
+var array = [1, 2, 3];
+
+var fn = função(valor){
+  escreva(valor);
+};
+
+para_cada(array, fn);
+
+escreva("Testando mapear");
+var array = [1, 2, 3];
+
+var fn = função(valor){
+  retorna valor * 2;
+};
+
+escreva(mapear(array, fn));
+
+escreva("Testando filtrar");
+var array = [1, 2, 3];
+
+var fn = função(valor){
+  retorna valor % 2 == 0;
+};
+
+escreva(filtrar(array, fn));
+
+escreva("Testando reduzir");
+var array = [1, 2, 3];
+
+var fn = função(total, valor){
+  retorna texto(total) + texto(valor);
+};
+
+escreva(reduzir(array, fn, ''));
+
+escreva("Testando encontrar");
+var array = [1, 2, 3];
+
+var fn = função(valor){
+  retorna valor == 4;
+};
+
+escreva(encontrar(array, fn));
+
+escreva("Testando encontrar_índice");
+var array = [1, 2, 3];
+
+var fn = função(valor){
+  retorna valor == 3;
+};
+
+escreva(encontrar_índice(array, fn));
+
+escreva("Testando encontrar");
+var array = [1, 2, 3];
+
+var fn = função(valor){
+  retorna valor == 4;
+};
+
+escreva(encontrar(array, fn));
+
+escreva("Testando encontrar_índice");
+var array = [1, 2, 3];
+
+var fn = função(valor){
+  retorna valor == 3;
+};
+
+escreva(encontrar_índice(array, fn));
+
+escreva("Testando encontrar_último");
+var array = [1, 2, 3];
+
+var fn = função(valor){
+  retorna valor > 1;
+};
+
+escreva(encontrar_último(array, fn));
+
+escreva("Testando encontrar_último_índice");
+var array = [1, 2, 3];
+
+var fn = função(valor){
+  retorna valor > 1;
+};
+
+escreva(encontrar_último_índice(array, fn));
+
+escreva("Testando encontrar_último (sem correspondência, deve ser nulo)");
+var array_sem_match = [1, 2, 3];
+var fn_sem_match = função(valor){
+  retorna valor > 10;
+};
+se (encontrar_último(array_sem_match, fn_sem_match) == nulo) {
+  escreva("TESTE: encontrar_último sem correspondência: passou!");
+} senão {
+  erros_m = erros_m + 1;
+  escreva("TESTE: encontrar_último sem correspondência: falhou!");
+}
+se (encontrar_último_índice(array_sem_match, fn_sem_match) == -1) {
+  escreva("TESTE: encontrar_último_índice sem correspondência: passou!");
+} senão {
+  erros_m = erros_m + 1;
+  escreva("TESTE: encontrar_último_índice sem correspondência: falhou!");
+}
+
+escreva("Testando incluído");
+var array = [1, 2, 3];
+
+escreva(incluído(array, 3));
+
+escreva("Testando algum");
+var array = [1, 2, 3];
+
+var fn = função(valor){
+  retorna valor > 3;
+};
+
+escreva(algum(array, fn));
+
+escreva("Testando todos");
+var array = [1, 2, 3];
+
+var fn = função(valor){
+  retorna valor >= 1;
+};
+
+escreva(todos(array, fn));
+
+escreva("----------------------------");
+
+escreva("--------------------------------");
+escreva("Testes Internos - Biblioteca Textos");
+escreva("--------------------------------");
+escreva("|");
+
+var t = importar("textos"); // Importa Biblioteca
+var erros_t = 0;
+var nula = nulo;
+var texto_teste = "Programação simples e moderna em português";
+
+função checa_minúsculas()  {
+  var esperado = "abcdefghijklmnopqrstuvwxyz";
+  var obtido = t.letras_minúsculas;
+
+  se (obtido != esperado) {
+    escreva("TESTE: letras_minúsculas: falhou!");
+    erros_t = erros_t + 1;
+    retorna;
+  }
+  escreva("TESTE: letras_minúsculas: passou!");
+}
+
+função checa_maiúsculas()  {
+  var esperado = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  var obtido = t.letras_maiúsculas;
+  se (obtido != esperado) {
+    escreva("TESTE: letras_maiúsculas: falhou!");
+    erros_t = erros_t + 1;
+    retorna;
+  }
+  escreva("TESTE: letras_maiúsculas: passou!");
+}
+
+função checa_letras(){
+  var esperado = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  var obtido = t.letras;
+  se (obtido != esperado) {
+    escreva("TESTE: letras: falhou!");
+    escreva("| esperado: '" + esperado + "'");
+    escreva("| obtido: '" + obtido + "'");
+    erros_t = erros_t + 1;
+    retorna;
+  }
+  escreva("TESTE: letras: passou!");
+}
+
+função checa_dígitos(){
+  var esperado = "0123456789";
+  var obtido = t.dígitos;
+
+  se (obtido != esperado) {
+    escreva("TESTE: dígitos: falhou!");
+    escreva("| esperado: '" + esperado + "'");
+    escreva("| obtido: '" + obtido + "'");
+    erros_t = erros_t + 1;
+    retorna;
+  }
+  escreva("TESTE: dígitos: passou!");
+}
+
+função checa_pontuações(){
+  var esperado = '!"'+"#$%&'()*+,-./:;<=>?@[\]^_`{|}~";
+  var obtido = t.pontuações;
+
+  se (obtido != esperado) {
+    escreva("TESTE: pontuações: falhou!");
+    escreva("| esperado: '" + esperado + "'");
+    escreva("| obtido: '" + obtido + "'");
+    erros_t = erros_t + 1;
+    retorna;
+  }
+  escreva("TESTE: pontuações: passou!");
+}
+
+função testa_maiúsculo(){
+  var esperado = "PROGRAMAÇÃO SIMPLES E MODERNA EM PORTUGUÊS";
+  var  obtido = t.maiúsculo(texto_teste);
+
+  se (obtido != esperado) {
+    escreva("TESTE: função maiúsculo(): falhou!");
+    escreva("| esperado: '" + esperado + "'");
+    escreva("| obtido: '" + obtido + "'");
+    erros_t = erros_t + 1;
+    retorna;
+  }
+   escreva("TESTE: função maiúsculo(): passou!");
+}
+
+função testa_minúsculo(){
+  var esperado = "programação simples e moderna em português";
+  var  obtido = t.minúsculo(texto_teste);
+
+  se (obtido != esperado) {
+    escreva("TESTE: função minúsculo(): falhou!");
+    escreva("| esperado: '" + esperado + "'");
+    escreva("| obtido: '" + obtido + "'");
+    erros_t = erros_t + 1;
+    retorna;
+  }
+  escreva("TESTE: função minúsculo(): passou!");
+}
+
+função testa_contém(){
+  var esperado = verdadeiro;
+  var  obtido = t.contém(texto_teste, "simples");
+    
+  se (obtido != esperado) {
+    escreva("TESTE: função contém(): falhou!");
+    escreva("| esperado: '" + texto(esperado) + "'");
+    escreva("| obtido: '" + texto(obtido) + "'");
+    erros_t = erros_t + 1;
+    retorna;
+  }
+
+  escreva("TESTE: função contém(): passou!");
+}
+
+função testa_formate(){
+  var texto_teste = "{} {} {} {} {} {}";
+  var esperado = "1 2.5 verdadeiro falso egua nulo";
+  var  obtido = t.formate(texto_teste, 1, 2.5, verdadeiro, falso, "egua", nula);
+
+  se (obtido != esperado) {
+    escreva("TESTE: função formate(): falhou!");
+    escreva("| esperado: '" + texto(esperado) + "'");
+    escreva("| obtido: '" + texto(obtido) + "'");
+    erros_t = erros_t + 1;
+    retorna;
+  }
+  escreva("TESTE: função formate(): passou!");
+}
+
+função testa_dividir(){
+  var esperado = ['Programação','simples','e','moderna','em','português'];
+  var  obtido = t.dividir(texto_teste, ' ');
+  
+  se (tamanho(esperado) != tamanho(obtido)){
+    escreva("TESTE: função dividir(): falhou!");
+    escreva("| esperado: '" + texto(esperado) + "'");
+    escreva("| obtido: '" + texto(obtido) + "'");
+    erros_t = erros_t + 1;
+    retorna;
+  }
+
+  para (var i = 0; i < tamanho(esperado); i = i + 1){
+    se (obtido[i] != esperado[i]){
+      escreva("TESTE: função dividir(): falhou!");
+      escreva("| esperado: '" + texto(esperado) + "'");
+      escreva("| obtido: '" + texto(obtido) + "'");
+      erros_t = erros_t + 1;
+      retorna;
+    }
+  }
+  escreva("TESTE: função dividir(): passou!");
+}
+
+função testa_tamanho(){
+  var esperado = 42;
+  var  obtido = t.tamanho(texto_teste);
+
+  se (esperado != obtido){
+    escreva("TESTE: função tamanho(): falhou!");
+    escreva("| esperado: '" + texto(esperado) + "'");
+    escreva("| obtido: '" + texto(obtido) + "'");
+    erros_t = erros_t + 1;
+    retorna;
+  }
+
+  escreva("TESTE: função tamanho(): passou!");
+}
+
+função testa_repita(){
+  var texto_teste = "aa";
+  var esperado = "aaaaaa";
+  var obtido = t.repita(texto_teste, 3);
+
+  se (esperado != obtido){
+    escreva("TESTE: função repita(): falhou!");
+    escreva("| esperado: '" + texto(esperado) + "'");
+    escreva("| obtido: '" + texto(obtido) + "'");
+    erros_t = erros_t + 1;
+    retorna;
+  }
+
+  escreva("TESTE: função repita(): passou!");
+}
+
+função testa_substituir(){
+  var texto_teste = "aaacaa";
+  var esperado = "aaabaa";
+  var obtido = t.substituir(texto_teste, "c", "b");
+
+  se (esperado != obtido){
+    escreva("TESTE: função substituir(): falhou!");
+    escreva("| esperado: '" + texto(esperado) + "'");
+    escreva("| obtido: '" + texto(obtido) + "'");
+    erros_t = erros_t + 1;
+    retorna;
+  }
+
+  escreva("TESTE: função substituir(): passou!");
+}
+
+função testa_busca(){
+  var texto_teste = "aabaa";
+  var esperado = 2;
+  var obtido = t.busca(texto_teste, "b");
+
+  se (esperado != obtido){
+    escreva("TESTE: função busca(): falhou!");
+    escreva("| esperado: '" + texto(esperado) + "'");
+    escreva("| obtido: '" + texto(obtido) + "'");
+    erros_t = erros_t + 1;
+    retorna;
+  }
+
+  escreva("TESTE: função busca(): passou!");
+}
+
+função testa_apara(){
+  var texto_teste = "  egua  ";
+  var esperado = "egua";
+  var obtido = t.apara(texto_teste);
+
+  se (esperado != obtido){
+    escreva("TESTE: função apara(): falhou!");
+    escreva("| esperado: '" + texto(esperado) + "'");
+    escreva("| obtido: '" + texto(obtido) + "'");
+    erros_t = erros_t + 1;
+    retorna;
+  }
+
+  escreva("TESTE: função apara(): passou!");
+}
+
+checa_minúsculas();
+checa_maiúsculas();
+checa_letras();
+checa_dígitos();
+checa_pontuações();
+testa_maiúsculo();
+testa_minúsculo();
+testa_contém();
+testa_formate();
+testa_dividir();
+testa_tamanho();
+testa_repita();
+testa_substituir();
+testa_busca();
+testa_apara();
+
+// Testes das novas funções da biblioteca textos
+função testa_caractere_em() {
+  var obtido = t.caractere_em("egua", 1);
+  var esperado = "g";
+  se (obtido != esperado) {
+    escreva("TESTE: função caractere_em(): falhou!");
+    escreva("| esperado: '" + esperado + "'");
+    escreva("| obtido: '" + obtido + "'");
+    erros_t = erros_t + 1;
+    retorna;
+  }
+  escreva("TESTE: função caractere_em(): passou!");
+}
+
+função testa_código_em() {
+  var obtido = t.código_em("A", 0);
+  var esperado = 65;
+  se (obtido != esperado) {
+    escreva("TESTE: função código_em(): falhou!");
+    escreva("| esperado: '" + texto(esperado) + "'");
+    escreva("| obtido: '" + texto(obtido) + "'");
+    erros_t = erros_t + 1;
+    retorna;
+  }
+  escreva("TESTE: função código_em(): passou!");
+}
+
+função testa_fatiar() {
+  var obtido = t.fatiar("programacao", 0, 7);
+  var esperado = "program";
+  se (obtido != esperado) {
+    escreva("TESTE: função fatiar(): falhou!");
+    escreva("| esperado: '" + esperado + "'");
+    escreva("| obtido: '" + obtido + "'");
+    erros_t = erros_t + 1;
+    retorna;
+  }
+  escreva("TESTE: função fatiar(): passou!");
+}
+
+função testa_começa_com() {
+  var obtido = t.começa_com("egua linguagem", "egua");
+  se (obtido != verdadeiro) {
+    escreva("TESTE: função começa_com(): falhou!");
+    erros_t = erros_t + 1;
+    retorna;
+  }
+  var obtido2 = t.começa_com("egua linguagem", "python");
+  se (obtido2 != falso) {
+    escreva("TESTE: função começa_com() (negativo): falhou!");
+    erros_t = erros_t + 1;
+    retorna;
+  }
+  escreva("TESTE: função começa_com(): passou!");
+}
+
+função testa_termina_com() {
+  var obtido = t.termina_com("linguagem egua", "egua");
+  se (obtido != verdadeiro) {
+    escreva("TESTE: função termina_com(): falhou!");
+    erros_t = erros_t + 1;
+    retorna;
+  }
+  var obtido2 = t.termina_com("linguagem egua", "python");
+  se (obtido2 != falso) {
+    escreva("TESTE: função termina_com() (negativo): falhou!");
+    erros_t = erros_t + 1;
+    retorna;
+  }
+  escreva("TESTE: função termina_com(): passou!");
+}
+
+função testa_preencha_início() {
+  var obtido = t.preencha_início("42", 5, "0");
+  var esperado = "00042";
+  se (obtido != esperado) {
+    escreva("TESTE: função preencha_início(): falhou!");
+    escreva("| esperado: '" + esperado + "'");
+    escreva("| obtido: '" + obtido + "'");
+    erros_t = erros_t + 1;
+    retorna;
+  }
+  escreva("TESTE: função preencha_início(): passou!");
+}
+
+função testa_preencha_fim() {
+  var obtido = t.preencha_fim("42", 5, ".");
+  var esperado = "42...";
+  se (obtido != esperado) {
+    escreva("TESTE: função preencha_fim(): falhou!");
+    escreva("| esperado: '" + esperado + "'");
+    escreva("| obtido: '" + obtido + "'");
+    erros_t = erros_t + 1;
+    retorna;
+  }
+  escreva("TESTE: função preencha_fim(): passou!");
+}
+
+função testa_substituir_tudo() {
+  var obtido = t.substituir_tudo("banana", "a", "o");
+  var esperado = "bonono";
+  se (obtido != esperado) {
+    escreva("TESTE: função substituir_tudo(): falhou!");
+    escreva("| esperado: '" + esperado + "'");
+    escreva("| obtido: '" + obtido + "'");
+    erros_t = erros_t + 1;
+    retorna;
+  }
+  escreva("TESTE: função substituir_tudo(): passou!");
+}
+
+função testa_busca_caracteres_especiais() {
+  var obtido = t.busca("preco: (5.00)", "(5");
+  var esperado = 7;
+  se (obtido != esperado) {
+    escreva("TESTE: função busca() com caracteres especiais: falhou!");
+    escreva("| esperado: '" + texto(esperado) + "'");
+    escreva("| obtido: '" + texto(obtido) + "'");
+    erros_t = erros_t + 1;
+    retorna;
+  }
+  escreva("TESTE: função busca() com caracteres especiais: passou!");
+}
+
+testa_caractere_em();
+testa_código_em();
+testa_fatiar();
+testa_começa_com();
+testa_termina_com();
+testa_preencha_início();
+testa_preencha_fim();
+testa_substituir_tudo();
+testa_busca_caracteres_especiais();
+
+// Exemplo: Imprime "correspondente à opção 2"
+escolha (1) {
+  caso "1":
+    escreva("correspondente à opção 1");
+
+  caso 1:
+    escreva("correspondente à opção 2");
+
+  padrão:
+    escreva("Sem opção correspondente");
+}
+
+// Exemplo: Imprime "Sem opção correspondente"
+escolha (2) {
+  caso "1":
+    escreva("correspondente à opção 1");
+
+  caso 1:
+    escreva("correspondente à opção 2");
+
+  padrão:
+    escreva("Sem opção correspondente");
+}
+
+escreva("----------------------------");
+escreva("  terminado com " + texto(erros_t) + " erro(s)!");
+escreva("----------------------------");
+
+escreva("--------------------------------");
+escreva("Testes Internos - Biblioteca Requisicao");
+escreva("--------------------------------");
+escreva("|");
+
+var erros_r = 0;
+
+função testa_requisição_módulo() {
+  var r = importar("requisição");
+
+  se (r == nulo) {
+    escreva("TESTE: módulo requisição: falhou ao importar!");
+    erros_r = erros_r + 1;
+    retorna;
+  }
+  escreva("TESTE: módulo requisição: importado com sucesso!");
+}
+
+função testa_requisição_funções() {
+  var r = importar("requisição");
+
+  var fn_obter = r.obter;
+  se (fn_obter == nulo) {
+    escreva("TESTE: requisição.obter: nao encontrado!");
+    erros_r = erros_r + 1;
+    retorna;
+  }
+
+  var fn_enviar = r.enviar;
+  se (fn_enviar == nulo) {
+    escreva("TESTE: requisição.enviar: nao encontrado!");
+    erros_r = erros_r + 1;
+    retorna;
+  }
+
+  var fn_atualizar = r.atualizar;
+  se (fn_atualizar == nulo) {
+    escreva("TESTE: requisição.atualizar: nao encontrado!");
+    erros_r = erros_r + 1;
+    retorna;
+  }
+
+  var fn_excluir = r.excluir;
+  se (fn_excluir == nulo) {
+    escreva("TESTE: requisição.excluir: nao encontrado!");
+    erros_r = erros_r + 1;
+    retorna;
+  }
+
+  escreva("TESTE: funções obter, enviar, atualizar, excluir: OK!");
+}
+
+testa_requisição_módulo();
+testa_requisição_funções();
+
+escreva("----------------------------");
+escreva("  terminado com " + texto(erros_r) + " erro(s)!");
+escreva("----------------------------");
+
+escreva("--------------------------------");
+escreva("Testes Internos - Biblioteca Tempo");
+escreva("--------------------------------");
+escreva("|");
+
+var tp = importar("tempo");
+var erros_tp = 0;
+
+função testa_tempo_agora() {
+  var obtido = tp.agora();
+  se (obtido == nulo) {
+    escreva("TESTE: tempo.agora(): falhou!");
+    erros_tp = erros_tp + 1;
+    retorna;
+  }
+  escreva("TESTE: tempo.agora(): passou!");
+}
+
+função testa_tempo_segundos_minutos_horas() {
+  var s = tp.segundos();
+  var mi = tp.minutos();
+  var h = tp.horas();
+  se (s == nulo ou mi == nulo ou h == nulo) {
+    escreva("TESTE: tempo.segundos/minutos/horas(): falhou!");
+    erros_tp = erros_tp + 1;
+    retorna;
+  }
+  escreva("TESTE: tempo.segundos/minutos/horas(): passou!");
+}
+
+função testa_texto_para_data_válida() {
+  var data = tp.texto_para_data("15/06/2024");
+  se (data == nulo) {
+    escreva("TESTE: tempo.texto_para_data() com data válida: falhou!");
+    erros_tp = erros_tp + 1;
+    retorna;
+  }
+  escreva("TESTE: tempo.texto_para_data() com data válida: passou!");
+}
+
+função testa_texto_para_data_inválida() {
+  tente {
+    tp.texto_para_data("31/02/2024");
+    escreva("TESTE: tempo.texto_para_data() rejeita data inexistente: falhou!");
+    erros_tp = erros_tp + 1;
+  } pegue {
+    escreva("TESTE: tempo.texto_para_data() rejeita data inexistente: passou!");
+  }
+}
+
+testa_tempo_agora();
+testa_tempo_segundos_minutos_horas();
+testa_texto_para_data_válida();
+testa_texto_para_data_inválida();
+
+função testa_tempo_dia() {
+  var obtido = tp.dia();
+  se (obtido == nulo ou obtido < 1 ou obtido > 31) {
+    escreva("TESTE: tempo.dia(): falhou!");
+    erros_tp = erros_tp + 1;
+    retorna;
+  }
+  escreva("TESTE: tempo.dia(): passou!");
+}
+
+função testa_tempo_mes() {
+  var obtido = tp.mes();
+  se (obtido == nulo ou obtido < 1 ou obtido > 12) {
+    escreva("TESTE: tempo.mes(): falhou!");
+    erros_tp = erros_tp + 1;
+    retorna;
+  }
+  escreva("TESTE: tempo.mes(): passou!");
+}
+
+função testa_tempo_ano() {
+  var obtido = tp.ano();
+  se (obtido == nulo ou obtido < 2024) {
+    escreva("TESTE: tempo.ano(): falhou!");
+    erros_tp = erros_tp + 1;
+    retorna;
+  }
+  escreva("TESTE: tempo.ano(): passou!");
+}
+
+função testa_tempo_dia_da_semana() {
+  var obtido = tp.dia_da_semana();
+  var dias_validos = ["domingo", "segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado"];
+  var valido = falso;
+  para (var i = 0; i < tamanho(dias_validos); i = i + 1) {
+    se (obtido == dias_validos[i]) {
+      valido = verdadeiro;
+    }
+  }
+  se (valido != verdadeiro) {
+    escreva("TESTE: tempo.dia_da_semana(): falhou!");
+    erros_tp = erros_tp + 1;
+    retorna;
+  }
+  escreva("TESTE: tempo.dia_da_semana(): passou!");
+}
+
+função testa_tempo_formate_data() {
+  var data = tp.texto_para_data("15/06/2024");
+  var obtido = tp.formate_data(data, "DD/MM/AAAA");
+  se (obtido != "15/06/2024") {
+    escreva("TESTE: tempo.formate_data(): falhou!");
+    erros_tp = erros_tp + 1;
+    retorna;
+  }
+  escreva("TESTE: tempo.formate_data(): passou!");
+}
+
+função testa_tempo_diferença() {
+  var data1 = tp.texto_para_data("01/01/2024");
+  var data2 = tp.texto_para_data("11/01/2024");
+  var obtido = tp.diferença(data1, data2);
+  se (obtido != 10) {
+    escreva("TESTE: tempo.diferença(): falhou!");
+    erros_tp = erros_tp + 1;
+    retorna;
+  }
+  se (tp.diferenca(data1, data2) != obtido) {
+    escreva("TESTE: alias tempo.diferenca(): falhou!");
+    erros_tp = erros_tp + 1;
+    retorna;
+  }
+  escreva("TESTE: tempo.diferença(): passou!");
+}
+
+testa_tempo_dia();
+testa_tempo_mes();
+testa_tempo_ano();
+testa_tempo_dia_da_semana();
+testa_tempo_formate_data();
+testa_tempo_diferença();
+
+escreva("----------------------------");
+escreva("  terminado com " + texto(erros_tp) + " erro(s)!");
+escreva("----------------------------");
+
+escreva("--------------------------------");
+escreva("Testes Internos - Expansão Matemática");
+escreva("--------------------------------");
+escreva("|");
+
+var erros_mat = 0;
+
+função testa_arredondar() {
+  var obtido = m.arredondar(4.5);
+  se (obtido != 5) {
+    escreva("TESTE: arredondar(4.5): falhou!");
+    erros_mat = erros_mat + 1;
+    retorna;
+  }
+  var obtido2 = m.arredondar(4.3);
+  se (obtido2 != 4) {
+    escreva("TESTE: arredondar(4.3): falhou!");
+    erros_mat = erros_mat + 1;
+    retorna;
+  }
+  escreva("TESTE: arredondar(): passou!");
+}
+
+função testa_teto() {
+  var obtido = m.teto(4.2);
+  se (obtido != 5) {
+    escreva("TESTE: teto(4.2): falhou!");
+    erros_mat = erros_mat + 1;
+    retorna;
+  }
+  escreva("TESTE: teto(): passou!");
+}
+
+função testa_absoluto() {
+  var obtido = m.absoluto(-7);
+  se (obtido != 7) {
+    escreva("TESTE: absoluto(-7): falhou!");
+    erros_mat = erros_mat + 1;
+    retorna;
+  }
+  var obtido2 = m.absoluto(5);
+  se (obtido2 != 5) {
+    escreva("TESTE: absoluto(5): falhou!");
+    erros_mat = erros_mat + 1;
+    retorna;
+  }
+  escreva("TESTE: absoluto(): passou!");
+}
+
+função testa_sinal() {
+  se (m.sinal(-5) != -1) {
+    escreva("TESTE: sinal(-5): falhou!");
+    erros_mat = erros_mat + 1;
+    retorna;
+  }
+  se (m.sinal(0) != 0) {
+    escreva("TESTE: sinal(0): falhou!");
+    erros_mat = erros_mat + 1;
+    retorna;
+  }
+  se (m.sinal(5) != 1) {
+    escreva("TESTE: sinal(5): falhou!");
+    erros_mat = erros_mat + 1;
+    retorna;
+  }
+  escreva("TESTE: sinal(): passou!");
+}
+
+função testa_raiz_cubica() {
+  var obtido = m.raiz_cubica(27);
+  se (obtido != 3) {
+    escreva("TESTE: raiz_cubica(27): falhou!");
+    erros_mat = erros_mat + 1;
+    retorna;
+  }
+  escreva("TESTE: raiz_cubica(): passou!");
+}
+
+função testa_log_base2() {
+  var obtido = m.log_base2(8);
+  se (obtido != 3) {
+    escreva("TESTE: log_base2(8): falhou!");
+    erros_mat = erros_mat + 1;
+    retorna;
+  }
+  escreva("TESTE: log_base2(): passou!");
+}
+
+função testa_log_base10() {
+  var obtido = m.log_base10(100);
+  se (obtido != 2) {
+    escreva("TESTE: log_base10(100): falhou!");
+    erros_mat = erros_mat + 1;
+    retorna;
+  }
+  escreva("TESTE: log_base10(): passou!");
+}
+
+função testa_sen_hiperbolico() {
+  var obtido = m.sen_hiperbolico(0);
+  se (obtido != 0) {
+    escreva("TESTE: sen_hiperbolico(0): falhou!");
+    erros_mat = erros_mat + 1;
+    retorna;
+  }
+  escreva("TESTE: sen_hiperbolico(): passou!");
+}
+
+função testa_cos_hiperbolico() {
+  var obtido = m.cos_hiperbolico(0);
+  se (obtido != 1) {
+    escreva("TESTE: cos_hiperbolico(0): falhou!");
+    erros_mat = erros_mat + 1;
+    retorna;
+  }
+  escreva("TESTE: cos_hiperbolico(): passou!");
+}
+
+função testa_tan_hiperbolico() {
+  var obtido = m.tan_hiperbolico(0);
+  se (obtido != 0) {
+    escreva("TESTE: tan_hiperbolico(0): falhou!");
+    erros_mat = erros_mat + 1;
+    retorna;
+  }
+  escreva("TESTE: tan_hiperbolico(): passou!");
+}
+
+função testa_fatorial() {
+  se (m.fatorial(0) != 1) {
+    escreva("TESTE: fatorial(0): falhou!");
+    erros_mat = erros_mat + 1;
+    retorna;
+  }
+  se (m.fatorial(5) != 120) {
+    escreva("TESTE: fatorial(5): falhou!");
+    erros_mat = erros_mat + 1;
+    retorna;
+  }
+  tente {
+    m.fatorial(-1);
+    escreva("TESTE: fatorial(-1) deveria lançar erro: falhou!");
+    erros_mat = erros_mat + 1;
+  } pegue {
+    escreva("TESTE: fatorial(-1) lança erro: passou!");
+  }
+  escreva("TESTE: fatorial(): passou!");
+}
+
+função testa_eh_par() {
+  se (m.eh_par(4) != verdadeiro) {
+    escreva("TESTE: eh_par(4): falhou!");
+    erros_mat = erros_mat + 1;
+    retorna;
+  }
+  se (m.eh_par(3) != falso) {
+    escreva("TESTE: eh_par(3): falhou!");
+    erros_mat = erros_mat + 1;
+    retorna;
+  }
+  escreva("TESTE: eh_par(): passou!");
+}
+
+função testa_eh_impar() {
+  se (m.eh_impar(3) != verdadeiro) {
+    escreva("TESTE: eh_impar(3): falhou!");
+    erros_mat = erros_mat + 1;
+    retorna;
+  }
+  se (m.eh_impar(4) != falso) {
+    escreva("TESTE: eh_impar(4): falhou!");
+    erros_mat = erros_mat + 1;
+    retorna;
+  }
+  escreva("TESTE: eh_impar(): passou!");
+}
+
+função testa_somatorio() {
+  var obtido = m.somatorio([1, 2, 3, 4]);
+  se (obtido != 10) {
+    escreva("TESTE: somatorio([1,2,3,4]): falhou!");
+    erros_mat = erros_mat + 1;
+    retorna;
+  }
+  escreva("TESTE: somatorio(): passou!");
+}
+
+função testa_produto() {
+  var obtido = m.produto([2, 3, 4]);
+  se (obtido != 24) {
+    escreva("TESTE: produto([2,3,4]): falhou!");
+    erros_mat = erros_mat + 1;
+    retorna;
+  }
+  escreva("TESTE: produto(): passou!");
+}
+
+testa_arredondar();
+testa_teto();
+testa_absoluto();
+testa_sinal();
+testa_raiz_cubica();
+testa_log_base2();
+testa_log_base10();
+testa_sen_hiperbolico();
+testa_cos_hiperbolico();
+testa_tan_hiperbolico();
+testa_fatorial();
+testa_eh_par();
+testa_eh_impar();
+testa_somatorio();
+testa_produto();
+
+escreva("----------------------------");
+escreva("  terminado com " + texto(erros_mat) + " erro(s)!");
+escreva("----------------------------");
+
+escreva("--------------------------------");
+escreva("Testes de Regressão - Bugs Corrigidos");
+escreva("--------------------------------");
+escreva("|");
+
+var erros_reg = 0;
+
+função testa_tamanho_texto_numérico() {
+  var obtido = tamanho("5");
+  se (obtido != 1) {
+    escreva("TESTE: tamanho('5') retorna 1: falhou!");
+    erros_reg = erros_reg + 1;
+    retorna;
+  }
+  escreva("TESTE: tamanho('5') retorna 1: passou!");
+}
+
+função testa_aleatório_entre_zero() {
+  var obtido = aleatório_entre(0, 5);
+  se (obtido == nulo) {
+    escreva("TESTE: aleatório_entre(0, 5): falhou!");
+    erros_reg = erros_reg + 1;
+    retorna;
+  }
+  escreva("TESTE: aleatório_entre(0, 5): passou!");
+}
+
+função testa_reduzir_padrão_falsy() {
+  var array = [1, 2, 3];
+  var fn = função(total, valor) { retorna total + valor; };
+  var obtido = reduzir(array, fn, 0);
+  se (obtido != 6) {
+    escreva("TESTE: reduzir com padrão 0: falhou!");
+    escreva("| esperado: '6'");
+    escreva("| obtido: '" + texto(obtido) + "'");
+    erros_reg = erros_reg + 1;
+    retorna;
+  }
+  escreva("TESTE: reduzir com padrão 0: passou!");
+}
+
+função testa_incluído_estrito() {
+  var array = [1, 2, 3];
+  var obtido = incluído(array, "1");
+  se (obtido != falso) {
+    escreva("TESTE: incluído() com igualdade estrita: falhou!");
+    erros_reg = erros_reg + 1;
+    retorna;
+  }
+  escreva("TESTE: incluído() com igualdade estrita: passou!");
+}
+
+função testa_mediana_regressão() {
+  var obtido = m.mediana([5, 1, 3, 2, 4]);
+  se (obtido != 3) {
+    escreva("TESTE: mediana([5,1,3,2,4]): falhou!");
+    escreva("| esperado: '3'");
+    escreva("| obtido: '" + texto(obtido) + "'");
+    erros_reg = erros_reg + 1;
+    retorna;
+  }
+  escreva("TESTE: mediana([5,1,3,2,4]): passou!");
+}
+
+função testa_aprox_vetor() {
+  var obtido = m.aprox([1.2345, 2.3456], 2);
+  se (obtido == nulo) {
+    escreva("TESTE: aprox() com vetor: falhou!");
+    erros_reg = erros_reg + 1;
+    retorna;
+  }
+  escreva("TESTE: aprox() com vetor: passou!");
+}
+
+função testa_atributos_com_valores_falsy() {
+  classe ExemploClasse {
+    construtor() {
+      isto.zero = 0;
+      isto.lógico = falso;
+      isto.vazio = "";
+    }
+  }
+
+  var exemplo = ExemploClasse();
+  var dicionário = {
+    "zero": 0,
+    "lógico": falso,
+    "vazio": ""
+  };
+
+  se (exemplo.zero != 0 ou dicionário.zero != 0) {
+    escreva("TESTE: atributo/propriedade com 0: falhou!");
+    erros_reg = erros_reg + 1;
+    retorna;
+  }
+  se (exemplo.lógico != falso ou dicionário.lógico != falso) {
+    escreva("TESTE: atributo/propriedade com falso: falhou!");
+    erros_reg = erros_reg + 1;
+    retorna;
+  }
+  se (exemplo.vazio != "" ou dicionário.vazio != "") {
+    escreva("TESTE: atributo/propriedade com texto vazio: falhou!");
+    erros_reg = erros_reg + 1;
+    retorna;
+  }
+  escreva("TESTE: atributos e propriedades preservam valores falsy: passou!");
+}
+
+testa_tamanho_texto_numérico();
+testa_aleatório_entre_zero();
+testa_reduzir_padrão_falsy();
+testa_incluído_estrito();
+testa_mediana_regressão();
+testa_aprox_vetor();
+testa_atributos_com_valores_falsy();
+
+escreva("----------------------------");
+escreva("  terminado com " + texto(erros_reg) + " erro(s)!");
+escreva("----------------------------");

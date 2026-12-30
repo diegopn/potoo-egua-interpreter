@@ -216,7 +216,7 @@ escreva(m.produto([2, 3, 4]));";
 
     assert_eq!(
         output(source),
-        "verdadeiro\n[ 6, 8, 10, 12, 14 ]\n2\n[ 3, 2 ]\n2\n4\nverdadeiro\n1\n0\n0\n0\n0\n1\n0\n1024\n3\n5\n8\n8\n2\n[ \"Função: 1+(2)*t\\nPosições: 1,3,5,7\" ]\n[ 1, 3, 5 ]\n-2\n-2\n5\n7\n-1\n-2\n3\n2\n0\n1\n0\n6\n24\n"
+        "verdadeiro\n[ 6, 8, 10, 12, 14 ]\n2\n[ 3, 2 ]\n2\n4\nverdadeiro\n1\n0\n0\n0\n0\n1\n0\n1024\n3\n5\n8\n8\n2\n[ 'Função: 1+(2)*t\\nPosições: 1,3,5,7' ]\n[ 1, 3, 5 ]\n-2\n-2\n5\n7\n-1\n-2\n3\n2\n0\n1\n0\n6\n24\n"
     );
 }
 
@@ -250,7 +250,7 @@ escreva(t.preencha_fim(\"42\", 5, \".\"));";
 
     assert_eq!(
         output(source),
-        "abcdefghijklmnopqrstuvwxyz\nABCDEFGHIJKLMNOPQRSTUVWXYZ\nabcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ\n0123456789\n!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~\nÉGUA\négua\nverdadeiro\nOlá, Ana! Você tem 30 anos.\n[ \"um\", \"dois\", \"três\" ]\n[]\n2\nababab\nbonana\nbonono\n10\négua\n56832\nprogram\nverdadeiro\nverdadeiro\n00042\n42...\n"
+        "abcdefghijklmnopqrstuvwxyz\nABCDEFGHIJKLMNOPQRSTUVWXYZ\nabcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ\n0123456789\n!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~\nÉGUA\négua\nverdadeiro\nOlá, Ana! Você tem 30 anos.\n[ 'um', 'dois', 'três' ]\n[]\n2\nababab\nbonana\nbonono\n10\négua\n56832\nprogram\nverdadeiro\nverdadeiro\n00042\n42...\n"
     );
 }
 
@@ -258,7 +258,7 @@ escreva(t.preencha_fim(\"42\", 5, \".\"));";
 fn tagged_text_split_defaults_to_utf16_code_units() {
     assert_eq!(
         output("var t = importar(\"textos\"); escreva(t.dividir(\"ab\"));"),
-        "[ \"a\", \"b\" ]\n"
+        "[ 'a', 'b' ]\n"
     );
 }
 

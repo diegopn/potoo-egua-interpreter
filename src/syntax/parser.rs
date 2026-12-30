@@ -14,6 +14,8 @@ struct Parser<'tokens> {
     tokens: &'tokens [Token],
     index: usize,
     loop_depth: usize,
+    expression_depth: usize,
+    expression_nodes: usize,
 }
 
 pub(crate) fn parse(tokens: &[Token]) -> Result<Vec<Stmt>, Diagnostic> {
@@ -21,6 +23,8 @@ pub(crate) fn parse(tokens: &[Token]) -> Result<Vec<Stmt>, Diagnostic> {
         tokens,
         index: 0,
         loop_depth: 0,
+        expression_depth: 0,
+        expression_nodes: 0,
     };
     let mut program = Vec::new();
     while !parser.at(Kind::End) {

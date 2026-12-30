@@ -34,7 +34,7 @@ pub(super) const CONSTANTS: &[(&str, &str)] = &[
     ("pontuações", "!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~"),
 ];
 
-pub(super) fn invoke(call: Call<'_, '_, '_>) -> Result<Value> {
+pub(super) fn invoke(mut call: Call<'_, '_, '_>) -> Result<Value> {
     let value = call.text(0)?;
     Ok(match call.name {
         "maiúsculo" => Value::Text(change_case(value, true).into()),
@@ -93,7 +93,7 @@ pub(super) fn invoke(call: Call<'_, '_, '_>) -> Result<Value> {
                 .len()
                 .checked_mul(count)
                 .ok_or_else(|| call.error("O texto resultante é grande demais."))?;
-            Value::Text(pad_with(value, length, &call)?.into())
+            Value::Text(pad_with(value, length, &mut call)?.into())
         }
         "substituir" => Value::Text(replace_first(value, call.text(1)?, call.text(2)?).into()),
         "substituir_tudo" => {
@@ -137,13 +137,23 @@ pub(super) fn invoke(call: Call<'_, '_, '_>) -> Result<Value> {
             } else {
                 call.text(2)?
             };
-            let mut padding = pad_with(pad, length, &call)?;
+            let mut padding = pad_with(pad, length, &mut call)?;
+            let size = padding
+                .len()
+                .checked_add(value.len())
+                .ok_or_else(|| call.error("O texto resultante é grande demais."))?;
+            padding
+                .try_reserve(value.len())
+                .map_err(|_| call.error("O texto resultante é grande demais."))?;
             if call.name == "preencha_início" {
                 padding.extend_from_slice(value);
-                Value::Text(padding.into())
             } else {
-                Value::Text(value.iter().chain(padding.iter()).copied().collect())
+                let padding_len = padding.len();
+                padding.resize(size, 0);
+                padding.copy_within(..padding_len, value.len());
+                padding[..value.len()].copy_from_slice(value);
             }
+            Value::Text(padding.into())
         }
         _ => unreachable!(),
     })
@@ -215,15 +225,21 @@ fn slice_index(relative: f64, len: usize) -> usize {
     }
 }
 
-fn pad_with(pad: &[u16], length: usize, call: &Call<'_, '_, '_>) -> Result<Vec<u16>> {
-    if pad.is_empty() {
-        return Ok(Vec::new());
-    }
+fn pad_with(pad: &[u16], length: usize, call: &mut Call<'_, '_, '_>) -> Result<Vec<u16>> {
     let mut result = Vec::new();
+    if pad.is_empty() {
+        return Ok(result);
+    }
+    call.poll()?;
     result
         .try_reserve_exact(length)
         .map_err(|_| call.error("O texto resultante é grande demais."))?;
-    result.extend(pad.iter().copied().cycle().take(length));
+    while result.len() < length {
+        call.poll()?;
+        let start = result.len();
+        let end = start.saturating_add(4096).min(length);
+        result.extend((start..end).map(|index| pad[index % pad.len()]));
+    }
     Ok(result)
 }
 

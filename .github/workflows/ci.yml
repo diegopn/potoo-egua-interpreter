@@ -27,3 +27,25 @@ jobs:
       - run: cargo test --locked --all-targets
       - run: cargo package --locked
       - run: cargo install --path . --locked --bin potoo-egua --root target/install-check
+      - name: Run installed CLI
+        shell: bash
+        run: |
+          printf 'escreva(2 + 3);\n' > target/install-check/smoke.egua
+          executable=target/install-check/bin/potoo-egua
+          if [ "$RUNNER_OS" = "Windows" ]; then executable="$executable.exe"; fi
+          test "$("$executable" target/install-check/smoke.egua)" = 5
+      - name: Check daylight saving time on Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $previous = (tzutil /g).Trim()
+          if ($LASTEXITCODE -ne 0) { throw "Could not read the system timezone" }
+          try {
+            tzutil /s "Eastern Standard Time"
+            if ($LASTEXITCODE -ne 0) { throw "Could not set the test timezone" }
+            cargo test --locked --test cli cli_uses_the_offset_at_each_date_across_daylight_saving_time -- --ignored --exact
+            if ($LASTEXITCODE -ne 0) { throw "Daylight saving time test failed" }
+          } finally {
+            tzutil /s "$previous"
+            if ($LASTEXITCODE -ne 0) { throw "Could not restore the system timezone" }
+          }

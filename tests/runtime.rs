@@ -256,3 +256,269 @@ fn undefined_globals_return_a_runtime_diagnostic_with_source_location() {
     assert_eq!(diagnostic.line, 1);
     assert!(diagnostic.column > 1);
 }
+
+#[test]
+fn deeply_nested_and_long_expressions_return_diagnostics() {
+    for expression in [
+        format!("{}1{}", "(".repeat(5_000), ")".repeat(5_000)),
+        format!("{}verdadeiro", "!".repeat(5_000)),
+        format!("1{}", " + 1".repeat(5_000)),
+    ] {
+        let source = format!("escreva({expression});");
+        let error = potoo_egua_interpreter::parse(&source)
+            .err()
+            .expect("oversized expression should be rejected");
+        assert_eq!(error.phase, potoo_egua_interpreter::Phase::Syntax);
+    }
+}
+
+#[test]
+fn nested_values_keep_dictionary_structure_and_quote_text() {
+    let mut output = Vec::new();
+    run(
+        r#"escreva([["a"], {"x": 2, "flag": verdadeiro}, "itens"]); escreva({"x": 2});"#,
+        &mut output,
+    )
+    .unwrap();
+    assert_eq!(
+        String::from_utf8(output).unwrap(),
+        "[ [ 'a' ], { x: 2, flag: true }, 'itens' ]\n[object Object]\n"
+    );
+}
+
+#[test]
+fn sorting_polls_for_cancellation_during_a_single_pass() {
+    #[derive(Default)]
+    struct CountingHost {
+        checks: usize,
+        stop_after: Option<usize>,
+    }
+    impl Host for CountingHost {
+        fn write_line(&mut self, _: &str) -> io::Result<()> {
+            Ok(())
+        }
+        fn step_events_enabled(&self) -> bool {
+            false
+        }
+        fn cancelled(&mut self) -> bool {
+            self.checks += 1;
+            self.stop_after.is_some_and(|limit| self.checks >= limit)
+        }
+    }
+
+    let items = (0..2048)
+        .map(|n| n.to_string())
+        .collect::<Vec<_>>()
+        .join(",");
+    let source = format!("var itens = [{items}]; ordenar(itens);");
+    let mut host = CountingHost::default();
+    run_with_host(&source, None, &mut host).unwrap();
+    assert!(host.checks >= 8, "one pass should poll inside the list");
+
+    let mut host = CountingHost {
+        checks: 0,
+        stop_after: Some(6),
+    };
+    let error = run_with_host(&source, None, &mut host).unwrap_err();
+    assert_eq!(error.phase, potoo_egua_interpreter::Phase::Cancelled);
+}
+
+#[test]
+fn pause_polls_for_cancellation_between_wait_intervals() {
+    use std::time::Duration;
+
+    #[derive(Default)]
+    struct WaitingHost {
+        waits: Vec<Duration>,
+    }
+
+    impl Host for WaitingHost {
+        fn write_line(&mut self, _: &str) -> io::Result<()> {
+            Ok(())
+        }
+
+        fn wait(&mut self, duration: Duration) -> io::Result<()> {
+            self.waits.push(duration);
+            Ok(())
+        }
+
+        fn cancelled(&mut self) -> bool {
+            !self.waits.is_empty()
+        }
+    }
+
+    let mut host = WaitingHost::default();
+    let error = run_with_host(
+        "var tempo = importar(\"tempo\"); tempo.pausa(5000); escreva(1);",
+        None,
+        &mut host,
+    )
+    .unwrap_err();
+    assert_eq!(error.phase, potoo_egua_interpreter::Phase::Cancelled);
+    assert_eq!(host.waits.len(), 1);
+    assert!(host.waits[0] < Duration::from_secs(5));
+}
+
+#[test]
+fn pause_preserves_duration_and_host_interrupts() {
+    use std::time::Duration;
+
+    struct WaitingHost {
+        waits: Vec<Duration>,
+        cancellation_enabled: bool,
+        interrupt: bool,
+    }
+
+    impl Host for WaitingHost {
+        fn write_line(&mut self, _: &str) -> io::Result<()> {
+            Ok(())
+        }
+
+        fn cancellation_enabled(&self) -> bool {
+            self.cancellation_enabled
+        }
+
+        fn wait(&mut self, duration: Duration) -> io::Result<()> {
+            self.waits.push(duration);
+            if self.interrupt {
+                Err(io::ErrorKind::Interrupted.into())
+            } else {
+                Ok(())
+            }
+        }
+    }
+
+    let source = "var tempo = importar(\"tempo\"); tempo.pausa(121);";
+    let mut host = WaitingHost {
+        waits: Vec::new(),
+        cancellation_enabled: true,
+        interrupt: false,
+    };
+    run_with_host(source, None, &mut host).unwrap();
+    assert_eq!(
+        host.waits.iter().copied().sum::<Duration>(),
+        Duration::from_millis(121)
+    );
+    assert!(
+        host.waits
+            .iter()
+            .all(|wait| *wait <= Duration::from_millis(50))
+    );
+
+    host.waits.clear();
+    host.cancellation_enabled = false;
+    run_with_host(source, None, &mut host).unwrap();
+    assert_eq!(host.waits, [Duration::from_millis(121)]);
+
+    host.waits.clear();
+    host.cancellation_enabled = true;
+    host.interrupt = true;
+    let error = run_with_host(source, None, &mut host).unwrap_err();
+    assert_eq!(error.phase, potoo_egua_interpreter::Phase::Cancelled);
+    assert_eq!(host.waits.len(), 1);
+}
+
+#[test]
+fn large_text_padding_polls_for_cancellation() {
+    #[derive(Default)]
+    struct PaddingHost {
+        armed: bool,
+        checks: usize,
+    }
+
+    impl Host for PaddingHost {
+        fn write_line(&mut self, _: &str) -> io::Result<()> {
+            Ok(())
+        }
+
+        fn on_step(&mut self, step: &Step<'_>) -> ControlFlow<()> {
+            self.armed = step.line == 2;
+            ControlFlow::Continue(())
+        }
+
+        fn cancelled(&mut self) -> bool {
+            if self.armed {
+                self.checks += 1;
+            }
+            self.checks >= 3
+        }
+    }
+
+    for expression in [
+        r#"textos.repita("abc", 3000)"#,
+        r#"textos.preencha_início("x", 9000, "abc")"#,
+        r#"textos.preencha_fim("x", 9000, "abc")"#,
+    ] {
+        let mut host = PaddingHost::default();
+        let source = format!("var textos = importar(\"textos\");\n{expression};");
+        let error = run_with_host(&source, None, &mut host).unwrap_err();
+        assert_eq!(error.phase, potoo_egua_interpreter::Phase::Cancelled);
+    }
+}
+
+#[test]
+fn cancelled_list_growth_preserves_the_original_list() {
+    #[derive(Default)]
+    struct GrowthHost {
+        armed: bool,
+        checks: usize,
+        output: Vec<String>,
+    }
+
+    impl Host for GrowthHost {
+        fn write_line(&mut self, line: &str) -> io::Result<()> {
+            self.output.push(line.to_owned());
+            Ok(())
+        }
+
+        fn on_step(&mut self, step: &Step<'_>) -> ControlFlow<()> {
+            self.armed = step.line == 2;
+            ControlFlow::Continue(())
+        }
+
+        fn cancelled(&mut self) -> bool {
+            if self.armed {
+                self.checks += 1;
+            }
+            self.checks >= 3
+        }
+    }
+
+    let mut session = Session::default();
+    let mut host = GrowthHost::default();
+    session.run("var itens = [1, 2];", None, &mut host).unwrap();
+    let error = session
+        .run("\nitens[100000] = 7;", None, &mut host)
+        .unwrap_err();
+    assert_eq!(error.phase, potoo_egua_interpreter::Phase::Cancelled);
+    host.armed = false;
+    host.checks = 0;
+    session
+        .run(
+            "escreva(tamanho(itens)); escreva(itens[1]);",
+            None,
+            &mut host,
+        )
+        .unwrap();
+    assert_eq!(host.output, ["2", "2"]);
+}
+
+#[test]
+fn text_padding_handles_chunk_boundaries_and_impossible_lengths() {
+    let mut output = Vec::new();
+    run(
+        "var t = importar(\"textos\"); escreva(t.preencha_fim(\"x\", 9000, \"abc\"));",
+        &mut output,
+    )
+    .unwrap();
+    let text = String::from_utf8(output).unwrap();
+    let expected = format!("x{}ab\n", "abc".repeat(2999));
+    assert_eq!(text, expected);
+
+    let error = run(
+        "var t = importar(\"textos\"); t.repita(\"x\", 9999999999999999999999999999999999999999);",
+        &mut Vec::new(),
+    )
+    .unwrap_err();
+    assert_eq!(error.phase, potoo_egua_interpreter::Phase::Runtime);
+}
