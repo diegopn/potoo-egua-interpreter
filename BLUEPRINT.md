@@ -4,7 +4,7 @@
 
 Parses Égua programs, resolves names, and executes them with runtime values and system, time, text, math and HTTP facilities. This document describes the current local implementation and the boundaries future changes should preserve. The interpreter remains an independent Rust crate; IDE adapters and cross-interpreter orchestration belong outside this repository.
 
-- Package: `potoo-egua-interpreter` `0.6.0`
+- Package: `potoo-egua-interpreter` `0.7.0`
 - License: `GPL-3.0-or-later`
 - Repository: https://github.com/diegopn/potoo-egua-interpreter
 - Executable target(s):
