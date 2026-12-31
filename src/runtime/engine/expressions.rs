@@ -57,10 +57,12 @@ impl Runtime<'_> {
                         format!("Variável não definida '{}'.", name.text),
                     )
                 })?;
-                scope
-                    .borrow_mut()
-                    .values
-                    .insert(name.text.clone(), value.clone());
+                let mut scope = scope.borrow_mut();
+                if let Some(slot) = scope.values.get_mut(&name.text) {
+                    *slot = value.clone();
+                } else {
+                    scope.values.insert(name.text.clone(), value.clone());
+                }
                 Ok(value)
             }
             Expr::Group(expression) => self.evaluate(expression),
@@ -137,14 +139,15 @@ impl Runtime<'_> {
                     ));
                 }
                 let value = self.evaluate(expr)?;
-                let key = name.text.encode_utf16().collect();
+                let mut buffer = [0; 64];
+                let key = utf16_key(&name.text, &mut buffer);
                 match &mut *object.borrow_mut() {
                     Object::Dictionary(fields) => {
-                        fields.insert(key, value);
+                        fields.insert_slice(&key, value);
                         Ok(Value::Undefined)
                     }
                     Object::Instance(_, fields, _) => {
-                        fields.insert(key, value.clone());
+                        fields.insert_slice(&key, value.clone());
                         Ok(value)
                     }
                     _ => unreachable!(),

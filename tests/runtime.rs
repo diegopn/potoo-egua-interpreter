@@ -522,3 +522,26 @@ fn text_padding_handles_chunk_boundaries_and_impossible_lengths() {
     .unwrap_err();
     assert_eq!(error.phase, potoo_egua_interpreter::Phase::Runtime);
 }
+
+#[test]
+fn numeric_list_writes_preserve_growth_and_length_assignment() {
+    let mut output = Vec::new();
+    run(
+        "var itens = [1, 2];\nitens[0] = 3;\nitens[3] = 7;\nitens[-1] = 9;\nescreva(itens[0]);\nescreva(itens[3]);\nescreva(tamanho(itens));\nitens[\"length\"] = 1;\nescreva(tamanho(itens));",
+        &mut output,
+    )
+    .unwrap();
+    assert_eq!(String::from_utf8(output).unwrap(), "3\n9\n4\n1\n");
+}
+
+#[test]
+fn property_updates_preserve_unicode_and_long_names() {
+    let long = "a".repeat(70);
+    let supplementary = format!("{}𐐀", "a".repeat(64));
+    let source = format!(
+        "var obj = {{\"ação\": 1, \"{long}\": 2, \"{supplementary}\": 4}}; obj.ação = obj.ação + 2; obj.{long} = obj.{long} + 3; obj[\"{supplementary}\"] = obj[\"{supplementary}\"] + 4; escreva(obj.ação); escreva(obj.{long}); escreva(obj[\"{supplementary}\"]);"
+    );
+    let mut output = Vec::new();
+    run_with_host(&source, None, &mut OutputHost(&mut output)).unwrap();
+    assert_eq!(output, b"3\n5\n8\n");
+}
