@@ -16,6 +16,18 @@ mod execution;
 mod expressions;
 mod objects;
 
+fn utf16_key<'a>(name: &str, buffer: &'a mut [u16; 64]) -> std::borrow::Cow<'a, [u16]> {
+    let mut length = 0;
+    for unit in name.encode_utf16() {
+        if length == buffer.len() {
+            return std::borrow::Cow::Owned(name.encode_utf16().collect());
+        }
+        buffer[length] = unit;
+        length += 1;
+    }
+    std::borrow::Cow::Borrowed(&buffer[..length])
+}
+
 const CONSTRUCTOR_PROPERTY: [u16; 11] = [
     b'c' as u16,
     b'o' as u16,

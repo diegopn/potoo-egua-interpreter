@@ -32,6 +32,18 @@ impl Fields {
         fields.values.insert(key, value)
     }
 
+    pub fn insert_slice(&mut self, key: &[u16], value: Value) {
+        if let Some(existing) = self
+            .0
+            .as_mut()
+            .and_then(|fields| fields.values.get_mut(key))
+        {
+            *existing = value;
+        } else {
+            self.insert(Rc::from(key), value);
+        }
+    }
+
     pub fn get(&self, key: &[u16]) -> Option<&Value> {
         self.0.as_ref()?.values.get(key)
     }

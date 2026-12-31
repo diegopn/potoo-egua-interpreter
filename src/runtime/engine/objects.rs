@@ -15,17 +15,18 @@ impl Runtime<'_> {
                 "Você só pode acessar métodos do objeto e dicionários.",
             ));
         };
-        let key: Vec<u16> = name.text.encode_utf16().collect();
+        let mut buffer = [0; 64];
+        let key = utf16_key(&name.text, &mut buffer);
         let class = match &*object.borrow() {
             Object::Instance(class, fields, _) => {
-                if let Some(value) = fields.get(key.as_slice()) {
+                if let Some(value) = fields.get(key.as_ref()) {
                     return Ok(value.clone().nullish());
                 }
                 class.clone()
             }
             Object::Dictionary(fields) | Object::Module(fields) => {
                 return Ok(fields
-                    .get(key.as_slice())
+                    .get(key.as_ref())
                     .cloned()
                     .unwrap_or(Value::Null)
                     .nullish());
@@ -104,6 +105,16 @@ impl Runtime<'_> {
         let Value::Object(object) = value else {
             return Err(self.error(at, "O valor não admite sobrescrita por índice."));
         };
+        if let Value::Number(index) = &index
+            && (0.0..f64::from(u32::MAX)).contains(index)
+            && index.fract() == 0.0
+            && let Object::List(items, _) = &mut *object.borrow_mut()
+        {
+            let index = *index as usize;
+            self.resize_list(items, items.len().max(index + 1), Value::Null, at)?;
+            items[index] = new;
+            return Ok(());
+        }
         let key = key_string(&index);
         if "length".encode_utf16().eq(key.iter().copied())
             && matches!(&*object.borrow(), Object::List(..))
